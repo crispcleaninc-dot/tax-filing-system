@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tax Filing System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .stat-card { transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-4px); }
+        .health-indicator {
+            animation: pulse-health 3s ease-in-out infinite;
+        }
+        @keyframes pulse-health {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .metric-up { color: #10b981; }
+        .metric-down { color: #ef4444; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-gray-900 to-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-shield-alt text-3xl text-red-500"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">System Administration</h1>
+                        <p class="text-sm text-gray-300">Tax Filing Platform Control Center</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- System Health Indicator -->
+                    <div class="bg-white/10 rounded-lg px-4 py-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="h-3 w-3 bg-green-500 rounded-full health-indicator"></div>
+                            <span class="text-sm text-white font-medium">All Systems Operational</span>
+                            <span class="text-xs text-gray-300">99.8% uptime</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="relative p-2 text-gray-300 hover:text-white">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://ui-avatars.com/api/?name=System+Admin&background=ef4444&color=fff" class="h-10 w-10 rounded-full" alt="Admin">
+                            <div>
+                                <p class="text-sm font-medium text-white">System Admin</p>
+                                <p class="text-xs text-gray-300">Super Administrator</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button onclick="switchTab('dashboard')" class="tab-btn active px-4 py-3 text-sm font-medium border-b-2 border-red-600 text-red-600 whitespace-nowrap">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                </button>
+                <button onclick="switchTab('users')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-users mr-2"></i>Users
+                    <span class="ml-1 px-2 py-0.5 text-xs bg-gray-100 text-gray-800 rounded-full">342</span>
+                </button>
+                <button onclick="switchTab('integrations')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-plug mr-2"></i>Integrations
+                </button>
+                <button onclick="switchTab('billing')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-dollar-sign mr-2"></i>Billing
+                </button>
+                <button onclick="switchTab('analytics')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-chart-line mr-2"></i>Analytics
+                </button>
+                <button onclick="switchTab('security')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-lock mr-2"></i>Security
+                </button>
+                <button onclick="switchTab('configuration')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-cogs mr-2"></i>Config
+                </button>
+                <button onclick="switchTab('support')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-life-ring mr-2"></i>Support
+                    <span class="ml-1 px-2 py-0.5 text-xs bg-red-500 text-white rounded-full">12</span>
+                </button>
+                <button onclick="switchTab('reports')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-file-alt mr-2"></i>Reports
+                </button>
+                <button onclick="switchTab('settings')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-sliders-h mr-2"></i>Settings
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <!-- System KPIs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6 stat-card border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Total Users</h3>
+                        <i class="fas fa-users text-blue-500 text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">342</p>
+                    <p class="text-sm text-green-600 mt-2"><i class="fas fa-arrow-up"></i> 28 this month</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card border-l-4 border-green-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Monthly Revenue</h3>
+                        <i class="fas fa-dollar-sign text-green-500 text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">$48,250</p>
+                    <p class="text-sm text-green-600 mt-2"><i class="fas fa-arrow-up"></i> $8.2K MoM</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Active Returns</h3>
+                        <i class="fas fa-file-invoice text-purple-500 text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">1,247</p>
+                    <p class="text-sm text-gray-600 mt-2">+342 this week</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card border-l-4 border-red-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">System Health</h3>
+                        <i class="fas fa-heartbeat text-red-500 text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-green-600">99.8%</p>
+                    <p class="text-sm text-gray-600 mt-2">Uptime (30d)</p>
+                </div>
+            </div>
+
+            <!-- System Status Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Integration Health -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-bold text-gray-900">Integration Health</h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-building text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Finch (Payroll)</p>
+                                    <p class="text-xs text-gray-600">245 connections • 99.2% success</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Healthy</span>
+                                <p class="text-xs text-gray-500 mt-1">320ms avg</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-university text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Plaid (Banking)</p>
+                                    <p class="text-xs text-gray-600">512 connections • 98.8% success</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Healthy</span>
+                                <p class="text-xs text-gray-500 mt-1">450ms avg</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-10 w-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-file-invoice text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">QuickBooks</p>
+                                    <p class="text-xs text-gray-600">189 connections • 95.2% success</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 bg-yellow-600 text-white text-xs rounded-full">Degraded</span>
+                                <p class="text-xs text-gray-500 mt-1">1.2s avg</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-landmark text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">IRS e-File</p>
+                                    <p class="text-xs text-gray-600">1,247 submissions • 99.9% success</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Healthy</span>
+                                <p class="text-xs text-gray-500 mt-1">2.8s avg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Alerts -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-bold text-gray-900">System Alerts</h2>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                            <i class="fas fa-exclamation-circle text-red-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Failed login attempts spike detected</p>
+                                <p class="text-xs text-gray-600">IP: 192.168.1.* - 47 attempts in 5 minutes</p>
+                                <p class="text-xs text-gray-500 mt-1">15 minutes ago</p>
+                            </div>
+                            <button class="text-xs text-red-600 hover:text-red-700">Block IP</button>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 border-l-4 border-yellow-500 rounded-r-lg">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Database query performance degradation</p>
+                                <p class="text-xs text-gray-600">Avg response time: 850ms (normal: 120ms)</p>
+                                <p class="text-xs text-gray-500 mt-1">1 hour ago</p>
+                            </div>
+                            <button class="text-xs text-yellow-600 hover:text-yellow-700">Investigate</button>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                            <i class="fas fa-info-circle text-blue-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Scheduled maintenance: Jan 20, 2025</p>
+                                <p class="text-xs text-gray-600">Database optimization (2-hour window)</p>
+                                <p class="text-xs text-gray-500 mt-1">Reminder</p>
+                            </div>
+                            <button class="text-xs text-blue-600 hover:text-blue-700">Details</button>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-green-50 border-l-4 border-green-500 rounded-r-lg">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Backup completed successfully</p>
+                                <p class="text-xs text-gray-600">Full system backup: 142 GB</p>
+                                <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage Metrics -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Usage Metrics (Last 30 Days)</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">Daily Active Users</p>
+                            <p class="text-3xl font-bold text-gray-900">218</p>
+                            <p class="text-xs text-green-600 mt-1">+12% vs last month</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">Monthly Active Users</p>
+                            <p class="text-3xl font-bold text-gray-900">342</p>
+                            <p class="text-xs text-green-600 mt-1">+8% vs last month</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">Avg Session Duration</p>
+                            <p class="text-3xl font-bold text-gray-900">24m</p>
+                            <p class="text-xs text-gray-600 mt-1">User engagement</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">API Calls</p>
+                            <p class="text-3xl font-bold text-gray-900">1.2M</p>
+                            <p class="text-xs text-blue-600 mt-1">40K per day avg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">User Management</h2>
+                    <div class="flex items-center space-x-3">
+                        <input type="text" placeholder="Search users..." class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <select class="border border-gray-300 rounded-lg px-4 py-2">
+                            <option>All Roles</option>
+                            <option>Taxpayer</option>
+                            <option>Business Owner</option>
+                            <option>Tax Professional</option>
+                            <option>Admin</option>
+                        </select>
+                        <button onclick="openModal('newUserModal')" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            <i class="fas fa-user-plus mr-2"></i>New User
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subscription</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Login</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <span class="text-sm font-medium text-gray-900">John Smith</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">john@techsolutions.com</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Business Owner</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Growth ($149/mo)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 hours ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">Edit</button>
+                                    <button class="text-red-600 hover:text-red-700">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=10b981&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <span class="text-sm font-medium text-gray-900">Sarah Chen</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">sarah@chentax.com</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Tax Professional</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Pro ($299/mo)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 hour ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">Edit</button>
+                                    <button class="text-red-600 hover:text-red-700">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=48bb78&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <span class="text-sm font-medium text-gray-900">Maria Garcia</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">maria.garcia@email.com</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Taxpayer</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Family ($49/mo)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5 hours ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">Edit</button>
+                                    <button class="text-red-600 hover:text-red-700">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 bg-red-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Suspended+User&background=9ca3af&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <span class="text-sm font-medium text-gray-900">Suspended User</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">suspended@example.com</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Taxpayer</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Suspended</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">N/A</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">30 days ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-green-600 hover:text-green-700 mr-3">Activate</button>
+                                    <button class="text-red-600 hover:text-red-700">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <p class="text-sm text-gray-600">Showing 4 of 342 users</p>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Previous</button>
+                        <button class="px-3 py-1 bg-red-600 text-white rounded">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">3</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integrations Tab -->
+        <div id="integrations" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Finch Integration -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="h-12 w-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-building text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Finch (Payroll)</h3>
+                                <p class="text-xs text-gray-500">OAuth Integration</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">Healthy</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-sm text-gray-600">Connections</p>
+                                <p class="text-2xl font-bold text-gray-900">245</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Success Rate</p>
+                                <p class="text-2xl font-bold text-green-600">99.2%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Avg Response</p>
+                                <p class="text-2xl font-bold text-gray-900">320ms</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Last Sync</p>
+                                <p class="text-2xl font-bold text-gray-900">5m</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-key mr-2 text-gray-400"></i>Rotate API Keys
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-history mr-2 text-gray-400"></i>View Error Log
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-cog mr-2 text-gray-400"></i>Configure Webhooks
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plaid Integration -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="h-12 w-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-university text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Plaid (Banking)</h3>
+                                <p class="text-xs text-gray-500">Link Integration</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">Healthy</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-sm text-gray-600">Connections</p>
+                                <p class="text-2xl font-bold text-gray-900">512</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Success Rate</p>
+                                <p class="text-2xl font-bold text-green-600">98.8%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Avg Response</p>
+                                <p class="text-2xl font-bold text-gray-900">450ms</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Items Updated</p>
+                                <p class="text-2xl font-bold text-gray-900">2h</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-sync mr-2 text-gray-400"></i>Force Item Refresh
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-chart-line mr-2 text-gray-400"></i>Item Health Monitor
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-key mr-2 text-gray-400"></i>Update Credentials
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QuickBooks Integration -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="h-12 w-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-file-invoice text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">QuickBooks Online</h3>
+                                <p class="text-xs text-gray-500">OAuth 2.0</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Degraded</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-sm text-gray-600">Connections</p>
+                                <p class="text-2xl font-bold text-gray-900">189</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Success Rate</p>
+                                <p class="text-2xl font-bold text-yellow-600">95.2%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Avg Response</p>
+                                <p class="text-2xl font-bold text-yellow-600">1.2s</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Last Sync</p>
+                                <p class="text-2xl font-bold text-gray-900">15m</p>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-3">
+                            <p class="text-sm text-yellow-800">⚠️ Slow response times detected. Investigating...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-sync mr-2 text-gray-400"></i>Manual Sync
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-history mr-2 text-gray-400"></i>View Failed Jobs
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-wrench mr-2 text-gray-400"></i>Troubleshoot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IRS e-File -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="h-12 w-12 bg-red-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-landmark text-red-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">IRS e-File</h3>
+                                <p class="text-xs text-gray-500">MeF Integration</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">Healthy</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-sm text-gray-600">Submissions</p>
+                                <p class="text-2xl font-bold text-gray-900">1,247</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Acceptance Rate</p>
+                                <p class="text-2xl font-bold text-green-600">99.9%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Avg Processing</p>
+                                <p class="text-2xl font-bold text-gray-900">2.8s</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Rejections</p>
+                                <p class="text-2xl font-bold text-red-600">2</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-file-alt mr-2 text-gray-400"></i>Submission Queue
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-exclamation-circle mr-2 text-gray-400"></i>Rejection Codes
+                            </button>
+                            <button class="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-left text-sm">
+                                <i class="fas fa-check-circle mr-2 text-gray-400"></i>Acknowledgments
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Tab -->
+        <div id="billing" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-6 text-white">
+                    <p class="text-sm opacity-90 mb-1">MRR</p>
+                    <p class="text-3xl font-bold">$48,250</p>
+                    <p class="text-xs opacity-75 mt-2">Monthly Recurring Revenue</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-6 text-white">
+                    <p class="text-sm opacity-90 mb-1">ARR</p>
+                    <p class="text-3xl font-bold">$579K</p>
+                    <p class="text-xs opacity-75 mt-2">Annual Recurring Revenue</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                    <p class="text-sm opacity-90 mb-1">Churn Rate</p>
+                    <p class="text-3xl font-bold">2.8%</p>
+                    <p class="text-xs opacity-75 mt-2">Monthly churn</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg p-6 text-white">
+                    <p class="text-sm opacity-90 mb-1">LTV</p>
+                    <p class="text-3xl font-bold">$2,450</p>
+                    <p class="text-xs opacity-75 mt-2">Customer Lifetime Value</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Subscription Breakdown</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-gray-900">Individual Plans</h3>
+                                <span class="text-2xl font-bold text-blue-600">187</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Basic ($29/mo)</span>
+                                    <span class="font-medium">92</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Family ($49/mo)</span>
+                                    <span class="font-medium">65</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Premium ($99/mo)</span>
+                                    <span class="font-medium">30</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-gray-200">
+                                <div class="flex justify-between font-bold">
+                                    <span>Total MRR</span>
+                                    <span class="text-blue-600">$10,748</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-gray-900">Business Plans</h3>
+                                <span class="text-2xl font-bold text-purple-600">98</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Startup ($79/mo)</span>
+                                    <span class="font-medium">42</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Growth ($149/mo)</span>
+                                    <span class="font-medium">38</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Enterprise ($299/mo)</span>
+                                    <span class="font-medium">18</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-gray-200">
+                                <div class="flex justify-between font-bold">
+                                    <span>Total MRR</span>
+                                    <span class="text-purple-600">$14,400</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-gray-900">Professional Plans</h3>
+                                <span class="text-2xl font-bold text-green-600">57</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Solo ($199/mo)</span>
+                                    <span class="font-medium">32</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Team ($399/mo)</span>
+                                    <span class="font-medium">18</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Firm ($799/mo)</span>
+                                    <span class="font-medium">7</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-gray-200">
+                                <div class="flex justify-between font-bold">
+                                    <span>Total MRR</span>
+                                    <span class="text-green-600">$23,102</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Recent Transactions</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Plan</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 15, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">John Smith</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Growth</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$149.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Succeeded</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 14, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sarah Chen</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Pro</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$299.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Succeeded</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 13, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Failed Payment</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Family</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$49.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Failed</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-red-600 hover:text-red-700">Retry</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Platform Analytics</h2>
+                </div>
+                <div class="p-6">
+                    <div class="text-center py-12">
+                        <i class="fas fa-chart-bar text-gray-400 text-6xl mb-4"></i>
+                        <p class="text-gray-600 mb-4">Comprehensive analytics dashboard showing:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">User Metrics</h3>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Daily/Monthly active users</li>
+                                    <li>• Retention cohorts</li>
+                                    <li>• Feature usage breakdown</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Revenue Analytics</h3>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• MRR/ARR trends</li>
+                                    <li>• Revenue by plan type</li>
+                                    <li>• Churn analysis</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Performance</h3>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• API response times</li>
+                                    <li>• Page load speeds</li>
+                                    <li>• Error rates</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="security" class="tab-content">
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Security & Audit Logs</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Failed Login Attempts</h3>
+                            <p class="text-3xl font-bold text-gray-900">142</p>
+                            <p class="text-sm text-gray-600 mt-1">Last 24 hours</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">2FA Enabled Users</h3>
+                            <p class="text-3xl font-bold text-gray-900">87%</p>
+                            <p class="text-sm text-gray-600 mt-1">298 of 342 users</p>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Active Sessions</h3>
+                            <p class="text-3xl font-bold text-gray-900">218</p>
+                            <p class="text-sm text-gray-600 mt-1">Current active</p>
+                        </div>
+                    </div>
+
+                    <h3 class="font-semibold text-gray-900 mb-4">Recent Security Events</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                            <i class="fas fa-shield-alt text-red-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Multiple failed login attempts from IP 192.168.1.47</p>
+                                <p class="text-xs text-gray-600">47 attempts in 5 minutes • Automatically blocked</p>
+                                <p class="text-xs text-gray-500 mt-1">15 minutes ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 border-l-4 border-yellow-500 rounded-r-lg">
+                            <i class="fas fa-user-shield text-yellow-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Admin role granted to user: sarah.chen@email.com</p>
+                                <p class="text-xs text-gray-600">By: system.admin@taxapp.com</p>
+                                <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                            <i class="fas fa-key text-blue-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">API key rotated for Finch integration</p>
+                                <p class="text-xs text-gray-600">Old key revoked, new key generated</p>
+                                <p class="text-xs text-gray-500 mt-1">5 hours ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-green-50 border-l-4 border-green-500 rounded-r-lg">
+                            <i class="fas fa-database text-green-600 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Automated backup completed successfully</p>
+                                <p class="text-xs text-gray-600">Full database backup: 142 GB encrypted</p>
+                                <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Compliance Status</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-semibold text-gray-900">SOC 2 Type II</h3>
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Compliant</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Last audit: Oct 2024 • Next: Oct 2025</p>
+                        </div>
+                        <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-semibold text-gray-900">GDPR</h3>
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Compliant</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Data processing agreements current</p>
+                        </div>
+                        <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-semibold text-gray-900">IRS Pub 1075</h3>
+                                <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full">Adhering</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Federal tax information safeguards</p>
+                        </div>
+                        <div class="border border-blue-200 bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-semibold text-gray-900">Data Encryption</h3>
+                                <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded-full">Active</span>
+                            </div>
+                            <p class="text-sm text-gray-600">AES-256 at rest, TLS 1.3 in transit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Tab -->
+        <div id="configuration" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Feature Flags & System Configuration</h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-semibold text-gray-900 mb-4">Feature Flags</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                            <div>
+                                <p class="font-medium text-gray-900">Tax Simulations</p>
+                                <p class="text-sm text-gray-600">Enable tax scenario modeling for business owners</p>
+                            </div>
+                            <input type="checkbox" checked class="h-5 w-5 text-red-600 rounded">
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                            <div>
+                                <p class="font-medium text-gray-900">AI Recommendations</p>
+                                <p class="text-sm text-gray-600">Show AI-powered tax optimization suggestions</p>
+                            </div>
+                            <input type="checkbox" checked class="h-5 w-5 text-red-600 rounded">
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                            <div>
+                                <p class="font-medium text-gray-900">Multi-State Compliance</p>
+                                <p class="text-sm text-gray-600">Automatic state tax compliance tracking</p>
+                            </div>
+                            <input type="checkbox" checked class="h-5 w-5 text-red-600 rounded">
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                            <div>
+                                <p class="font-medium text-gray-900">Beta Features</p>
+                                <p class="text-sm text-gray-600">Enable experimental features for testing</p>
+                            </div>
+                            <input type="checkbox" class="h-5 w-5 text-red-600 rounded">
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                            <div>
+                                <p class="font-medium text-gray-900">Maintenance Mode</p>
+                                <p class="text-sm text-gray-600">Put system in read-only maintenance mode</p>
+                            </div>
+                            <input type="checkbox" class="h-5 w-5 text-red-600 rounded">
+                        </label>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            Save Configuration
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Tab -->
+        <div id="support" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-gray-900">Support Tickets</h2>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full">12 Open</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-sm rounded-full">8 In Progress</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">142 Resolved</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ticket ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Issue</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">#5847</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">john@techsolutions.com</td>
+                                <td class="px-6 py-4 text-sm text-gray-900">Cannot upload W-2 documents</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">High</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Open</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 hours ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">View</button>
+                                    <button class="text-green-600 hover:text-green-700">Assign</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">#5846</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">maria.garcia@email.com</td>
+                                <td class="px-6 py-4 text-sm text-gray-900">Question about deductions</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Medium</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">In Progress</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5 hours ago</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Custom Reports & Data Export</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <button class="border-2 border-gray-200 rounded-lg p-6 hover:border-red-500 hover:shadow-lg transition text-left">
+                            <i class="fas fa-users text-blue-600 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">User Activity Report</h3>
+                            <p class="text-sm text-gray-600">DAU/MAU, retention, feature usage</p>
+                        </button>
+
+                        <button class="border-2 border-gray-200 rounded-lg p-6 hover:border-red-500 hover:shadow-lg transition text-left">
+                            <i class="fas fa-dollar-sign text-green-600 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">Revenue Report</h3>
+                            <p class="text-sm text-gray-600">MRR, ARR, churn, cohort analysis</p>
+                        </button>
+
+                        <button class="border-2 border-gray-200 rounded-lg p-6 hover:border-red-500 hover:shadow-lg transition text-left">
+                            <i class="fas fa-chart-line text-purple-600 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">Performance Report</h3>
+                            <p class="text-sm text-gray-600">API response, errors, uptime</p>
+                        </button>
+
+                        <button class="border-2 border-gray-200 rounded-lg p-6 hover:border-red-500 hover:shadow-lg transition text-left">
+                            <i class="fas fa-shield-alt text-red-600 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">Security Audit Log</h3>
+                            <p class="text-sm text-gray-600">Failed logins, admin actions, changes</p>
+                        </button>
+
+                        <button class="border-2 border-gray-200 rounded-lg p-6 hover:border-red-500 hover:shadow-lg transition text-left">
+                            <i class="fas fa-plug text-yellow-600 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">Integration Health</h3>
+                            <p class="text-sm text-gray-600">API calls, errors, response times</p>
+                        </button>
+
+                        <button class="border-2 border-dashed border-gray-300 rounded-lg p-6 hover:border-red-500 hover:bg-red-50 transition text-left">
+                            <i class="fas fa-plus text-gray-400 text-2xl mb-3"></i>
+                            <h3 class="font-semibold text-gray-900 mb-2">Custom Report</h3>
+                            <p class="text-sm text-gray-600">Build your own report</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-900">Admin Settings</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-4">Notification Preferences</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Email alerts for system errors</span>
+                                <input type="checkbox" checked class="h-4 w-4 text-red-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Slack notifications for critical alerts</span>
+                                <input type="checkbox" checked class="h-4 w-4 text-red-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Daily usage summary report</span>
+                                <input type="checkbox" class="h-4 w-4 text-red-600 rounded">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-4">Team Management</h3>
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <table class="min-w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Admin</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm text-gray-900">admin@taxapp.com</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Super Admin</td>
+                                        <td class="px-4 py-3 text-sm">
+                                            <span class="text-gray-400">Owner</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm text-gray-900">support@taxapp.com</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Support Admin</td>
+                                        <td class="px-4 py-3 text-sm">
+                                            <button class="text-red-600 hover:text-red-700">Remove</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New User Modal -->
+    <div id="newUserModal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4">
+            <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-900">Create New User</h3>
+                <button onclick="closeModal('newUserModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="user@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            <option>Taxpayer</option>
+                            <option>Business Owner</option>
+                            <option>Tax Professional</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Subscription Plan</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            <option>Basic ($29/mo)</option>
+                            <option>Family ($49/mo)</option>
+                            <option>Premium ($99/mo)</option>
+                            <option>Business Startup ($79/mo)</option>
+                            <option>Business Growth ($149/mo)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 mt-6">
+                    <button onclick="closeModal('newUserModal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Create User
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-red-600', 'text-red-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active', 'border-red-600', 'text-red-600');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

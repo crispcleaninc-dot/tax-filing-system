@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxpayer Dashboard - Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none !important; }
+        .modal { backdrop-filter: blur(4px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        .tab-active { border-bottom: 3px solid #3b82f6; color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Tax Dashboard</h1>
+                        <p class="text-sm text-blue-100">Michael & Sarah Anderson</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('subscription-modal')" class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-semibold flex items-center space-x-2">
+                        <span>⭐</span>
+                        <span>Upgrade Plan</span>
+                    </button>
+                    <button onclick="openModal('message-preparer-modal')" class="px-4 py-2 bg-white text-blue-600 rounded-lg hover:bg-blue-50 font-semibold flex items-center space-x-2">
+                        <span>💬</span>
+                        <span>Message Preparer</span>
+                    </button>
+                    <div class="flex items-center space-x-2 bg-white bg-opacity-20 rounded-lg px-3 py-2">
+                        <span class="text-white text-sm">👤 Michael Anderson</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation Menu -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button onclick="showTab('dashboard')" class="tab-btn tab-active px-4 py-3 text-sm font-medium whitespace-nowrap">📊 Dashboard</button>
+                <button onclick="showTab('connections')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">🔗 Connections</button>
+                <button onclick="showTab('documents')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">📄 Documents</button>
+                <button onclick="showTab('dependents')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">👨‍👩‍👧‍👦 Family & Dependents</button>
+                <button onclick="showTab('identity')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">🆔 Identity Verification</button>
+                <button onclick="showTab('messages')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap relative">
+                    💬 Messages
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                </button>
+                <button onclick="showTab('subscription')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">💳 Subscription</button>
+                <button onclick="showTab('settings')" class="tab-btn px-4 py-3 text-sm font-medium whitespace-nowrap">⚙️ Settings</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content">
+            <!-- Filing Status Banner -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white mb-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-3xl font-bold">2024 Tax Return Status</h2>
+                        <p class="mt-2 text-lg">Filing Status: Married Filing Jointly • Status: <span class="font-semibold">In Review by Preparer</span></p>
+                        <div class="mt-4 bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <span class="text-2xl">⏱️</span>
+                                <div>
+                                    <div class="font-semibold">Current Stage: Professional Review</div>
+                                    <div class="text-sm opacity-90">Your preparer Jennifer Martinez is reviewing your return</div>
+                                </div>
+                            </div>
+                            <div class="text-sm opacity-90 mt-2">Expected completion: December 20, 2024 (3 days)</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm opacity-90">Overall Progress</div>
+                        <div class="text-5xl font-bold">78%</div>
+                        <div class="w-32 bg-white bg-opacity-30 rounded-full h-3 mt-2">
+                            <div class="bg-yellow-300 h-3 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Status -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h3 class="text-xl font-bold mb-4">📋 Processing Timeline</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-xl">✓</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Documents Received</div>
+                            <div class="text-sm text-gray-600">All required documents uploaded and verified</div>
+                            <div class="text-xs text-gray-500 mt-1">Completed: Dec 10, 2024</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-xl">✓</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Documents Processed</div>
+                            <div class="text-sm text-gray-600">All forms digitized and data extracted</div>
+                            <div class="text-xs text-gray-500 mt-1">Completed: Dec 12, 2024</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center animate-pulse">
+                            <span class="text-blue-600 text-xl">⏳</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Preparer Review (Current Stage)</div>
+                            <div class="text-sm text-gray-600">Jennifer Martinez is reviewing your return for accuracy and optimization</div>
+                            <div class="text-xs text-blue-600 mt-1 font-semibold">In Progress - Expected: Dec 20, 2024</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 opacity-50">
+                        <div class="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                            <span class="text-gray-400 text-xl">○</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Client Approval</div>
+                            <div class="text-sm text-gray-600">Review and approve final return</div>
+                            <div class="text-xs text-gray-500 mt-1">Pending</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 opacity-50">
+                        <div class="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                            <span class="text-gray-400 text-xl">○</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">E-Filed to IRS</div>
+                            <div class="text-sm text-gray-600">Return submitted electronically to IRS</div>
+                            <div class="text-xs text-gray-500 mt-1">Estimated: Dec 22, 2024</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 opacity-50">
+                        <div class="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                            <span class="text-gray-400 text-xl">○</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">IRS Acknowledgment</div>
+                            <div class="text-sm text-gray-600">IRS confirms receipt (typically 24-48 hours)</div>
+                            <div class="text-xs text-gray-500 mt-1">Estimated: Dec 24, 2024</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 opacity-50">
+                        <div class="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                            <span class="text-gray-400 text-xl">○</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Refund Issued</div>
+                            <div class="text-sm text-gray-600">IRS processes and issues refund (10-21 days)</div>
+                            <div class="text-xs text-gray-500 mt-1">Estimated: Jan 15, 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="text-sm text-gray-600">Total Income</div>
+                    <div class="text-3xl font-bold text-gray-900 mt-2">$125,450</div>
+                    <div class="text-sm text-green-600 mt-1">↑ 8% from 2023</div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="text-sm text-gray-600">Tax Withheld</div>
+                    <div class="text-3xl font-bold text-gray-900 mt-2">$24,680</div>
+                    <div class="text-sm text-gray-500 mt-1">Federal & State</div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="text-sm text-gray-600">Estimated Refund</div>
+                    <div class="text-3xl font-bold text-green-600 mt-2">$2,340</div>
+                    <div class="text-sm text-gray-500 mt-1">Projected</div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="text-sm text-gray-600">Potential Savings</div>
+                    <div class="text-3xl font-bold text-blue-600 mt-2">$5,240</div>
+                    <div class="text-sm text-blue-600 mt-1">Via optimization</div>
+                </div>
+            </div>
+
+            <!-- AI Optimization Recommendations - Expanded -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h3 class="text-xl font-bold mb-4">💡 AI-Powered Tax Optimization Recommendations</h3>
+                <div class="space-y-4">
+                    <div class="p-5 border-l-4 border-green-500 bg-green-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">💰</span>
+                                    <div class="font-bold text-lg">Maximize 401(k) Contributions</div>
+                                    <span class="px-2 py-1 bg-green-600 text-white text-xs rounded-full font-semibold">High Priority</span>
+                                </div>
+                                <div class="text-gray-700 mb-2">You're currently contributing $15,000 annually. Increase to the 2024 limit of $23,000 to maximize tax savings.</div>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Impact Analysis:</div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <div class="text-gray-600">Additional Contribution</div>
+                                            <div class="font-bold">$8,000/year</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-gray-600">Tax Savings</div>
+                                            <div class="font-bold text-green-600">$2,400/year</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-gray-600">Effective Tax Rate</div>
+                                            <div class="font-bold">30% bracket</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-gray-600">Implementation</div>
+                                            <div class="font-bold text-blue-600">Easy</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-3">
+                                    <span class="font-semibold">Action Steps:</span>
+                                    <ol class="list-decimal ml-5 mt-2 space-y-1">
+                                        <li>Log into your employer's payroll portal</li>
+                                        <li>Update 401(k) contribution to 12% of gross pay</li>
+                                        <li>Confirm changes take effect next pay period</li>
+                                    </ol>
+                                </div>
+                                <div class="text-2xl font-bold text-green-600 mb-2">Save $2,400/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 font-semibold">Apply Recommendation</button>
+                            <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200">Schedule Call with Preparer</button>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-blue-500 bg-blue-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">🏠</span>
+                                    <div class="font-bold text-lg">Claim Home Office Deduction</div>
+                                    <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded-full font-semibold">Medium Priority</span>
+                                </div>
+                                <div class="text-gray-700 mb-2">Based on your remote work pattern (3 days/week), you qualify for home office deduction.</div>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Calculation:</div>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between"><span>Home office space:</span><span class="font-bold">200 sq ft</span></div>
+                                        <div class="flex justify-between"><span>Total home space:</span><span class="font-bold">2,000 sq ft</span></div>
+                                        <div class="flex justify-between"><span>Percentage used:</span><span class="font-bold">10%</span></div>
+                                        <div class="flex justify-between"><span>Annual rent/mortgage:</span><span class="font-bold">$24,000</span></div>
+                                        <div class="flex justify-between border-t pt-2"><span class="font-semibold">Deductible amount:</span><span class="font-bold text-blue-600">$2,400</span></div>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-3">
+                                    <span class="font-semibold">Required Documents:</span>
+                                    <ul class="list-disc ml-5 mt-2 space-y-1">
+                                        <li>Home office photo/measurements</li>
+                                        <li>Utility bills (last 12 months)</li>
+                                        <li>Rent/mortgage statements</li>
+                                        <li>Employer remote work policy</li>
+                                    </ul>
+                                </div>
+                                <div class="text-2xl font-bold text-blue-600 mb-2">Save $720/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button onclick="openModal('upload-modal')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-semibold">Upload Documents</button>
+                            <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200">Learn More</button>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Not Applicable</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-purple-500 bg-purple-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">🎓</span>
+                                    <div class="font-bold text-lg">Education Credits for Dependent</div>
+                                    <span class="px-2 py-1 bg-purple-600 text-white text-xs rounded-full font-semibold">High Impact</span>
+                                </div>
+                                <div class="text-gray-700 mb-2">Your daughter Emma qualifies for American Opportunity Tax Credit (college sophomore).</div>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Credit Details:</div>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between"><span>Qualified education expenses:</span><span class="font-bold">$8,500</span></div>
+                                        <div class="flex justify-between"><span>Maximum credit (100% of first $2K):</span><span class="font-bold">$2,000</span></div>
+                                        <div class="flex justify-between"><span>Additional credit (25% of next $2K):</span><span class="font-bold">$500</span></div>
+                                        <div class="flex justify-between border-t pt-2"><span class="font-semibold">Total tax credit:</span><span class="font-bold text-purple-600">$2,500</span></div>
+                                    </div>
+                                </div>
+                                <div class="text-2xl font-bold text-purple-600 mb-2">Save $2,500/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 font-semibold">Upload 1098-T Form</button>
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded hover:bg-purple-200">View Requirements</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-yellow-500 bg-yellow-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">🏥</span>
+                                    <div class="font-bold text-lg">Health Savings Account (HSA) Contribution</div>
+                                </div>
+                                <div class="text-gray-700 mb-2">You have a high-deductible health plan and qualify for HSA. Currently contributing $3,000; max is $8,300 for family.</div>
+                                <div class="text-2xl font-bold text-yellow-600 mb-2">Save $1,590/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button class="px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700 font-semibold">Increase HSA</button>
+                            <button class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-orange-500 bg-orange-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">💝</span>
+                                    <div class="font-bold text-lg">Charitable Contributions Optimization</div>
+                                </div>
+                                <div class="text-gray-700 mb-2">Bundle 2 years of charitable giving into 2024 to exceed standard deduction threshold.</div>
+                                <div class="text-2xl font-bold text-orange-600 mb-2">Save $840/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button class="px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 font-semibold">View Strategy</button>
+                            <button class="px-4 py-2 bg-orange-100 text-orange-700 rounded hover:bg-orange-200">Upload Receipts</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-teal-500 bg-teal-50 rounded-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-2xl">👶</span>
+                                    <div class="font-bold text-lg">Child Tax Credit & Dependent Care</div>
+                                </div>
+                                <div class="text-gray-700 mb-2">Claim Child Tax Credit ($2,000 per child) and Dependent Care Credit for daycare expenses.</div>
+                                <div class="text-2xl font-bold text-teal-600 mb-2">Save $3,200/year</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3 mt-3">
+                            <button class="px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700 font-semibold">Review Credits</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-100 rounded-lg">
+                    <div class="font-bold text-lg mb-2">📊 Total Potential Tax Savings Summary</div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-white rounded-lg p-3">
+                            <div class="text-2xl font-bold text-green-600">$11,250</div>
+                            <div class="text-sm text-gray-600">Total Potential Savings</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <div class="text-2xl font-bold text-blue-600">6</div>
+                            <div class="text-sm text-gray-600">Active Recommendations</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-3">
+                            <div class="text-2xl font-bold text-purple-600">8.9%</div>
+                            <div class="text-sm text-gray-600">Effective Rate Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <button onclick="openModal('message-preparer-modal')" class="bg-blue-600 text-white p-6 rounded-lg shadow hover:bg-blue-700 text-left">
+                    <div class="text-3xl mb-2">💬</div>
+                    <div class="font-bold text-lg">Message Your Preparer</div>
+                    <div class="text-sm opacity-90 mt-1">Send documents, ask questions</div>
+                </button>
+                <button onclick="openModal('upload-modal')" class="bg-green-600 text-white p-6 rounded-lg shadow hover:bg-green-700 text-left">
+                    <div class="text-3xl mb-2">📤</div>
+                    <div class="font-bold text-lg">Upload Documents</div>
+                    <div class="text-sm opacity-90 mt-1">W-2, 1099, receipts, analysis</div>
+                </button>
+                <button onclick="openModal('schedule-modal')" class="bg-purple-600 text-white p-6 rounded-lg shadow hover:bg-purple-700 text-left">
+                    <div class="text-3xl mb-2">📅</div>
+                    <div class="font-bold text-lg">Schedule Meeting</div>
+                    <div class="text-sm opacity-90 mt-1">Video call with preparer</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Connections Tab -->
+        <div id="connections-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-6">🔗 Connect Your Accounts</h2>
+
+                <!-- Social Security Connection -->
+                <div class="border-l-4 border-blue-500 bg-blue-50 p-6 rounded-lg mb-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="text-4xl">🏛️</div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold mb-2">Social Security Administration (SSA)</h3>
+                                <p class="text-gray-700 mb-3">Connect to automatically import your Social Security earnings record and benefit statements.</p>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Benefits:</div>
+                                    <ul class="text-sm space-y-1 list-disc ml-5">
+                                        <li>Automatic verification of lifetime earnings</li>
+                                        <li>Import SSA-1099 for Social Security benefits</li>
+                                        <li>Track Medicare premium payments</li>
+                                        <li>Verify work credits</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded">Not Connected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="ml-4 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">Connect SSA Account</button>
+                    </div>
+                </div>
+
+                <!-- IRS Connection -->
+                <div class="border-l-4 border-green-500 bg-green-50 p-6 rounded-lg mb-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="text-4xl">🏛️</div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold mb-2">IRS Account (IRS.gov)</h3>
+                                <p class="text-gray-700 mb-3">Connect to IRS for real-time filing status, payment history, and transcript access.</p>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">What You Can Access:</div>
+                                    <ul class="text-sm space-y-1 list-disc ml-5">
+                                        <li>Prior year tax returns and transcripts</li>
+                                        <li>Real-time refund status tracking</li>
+                                        <li>Payment history and scheduled payments</li>
+                                        <li>Notices and letters from IRS</li>
+                                        <li>Estimated tax payment tracking</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded">Not Connected</span>
+                                    <span class="text-gray-600">• Recommended for faster processing</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="ml-4 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">Connect IRS Account</button>
+                    </div>
+                </div>
+
+                <!-- Bank Connection -->
+                <div class="border-l-4 border-purple-500 bg-purple-50 p-6 rounded-lg mb-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="text-4xl">🏦</div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold mb-2">Bank Accounts (via Plaid)</h3>
+                                <p class="text-gray-700 mb-3">Securely connect bank accounts for direct deposit setup and expense tracking.</p>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Features:</div>
+                                    <ul class="text-sm space-y-1 list-disc ml-5">
+                                        <li>1099-INT/DIV import from banks</li>
+                                        <li>Direct deposit for refunds</li>
+                                        <li>Business expense categorization</li>
+                                        <li>HSA/FSA transaction tracking</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded">✓ Chase Bank Connected</span>
+                                    <span class="text-gray-600">• Last synced: 2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="ml-4 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-semibold">Add Bank Account</button>
+                    </div>
+                </div>
+
+                <!-- Payroll Connection -->
+                <div class="border-l-4 border-orange-500 bg-orange-50 p-6 rounded-lg">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="text-4xl">💼</div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold mb-2">Employer Payroll (via Finch)</h3>
+                                <p class="text-gray-700 mb-3">Connect to your employer's payroll system to automatically import W-2 and paystub data.</p>
+                                <div class="bg-white rounded p-3 mb-3">
+                                    <div class="text-sm font-semibold mb-2">Auto-Import:</div>
+                                    <ul class="text-sm space-y-1 list-disc ml-5">
+                                        <li>W-2 forms (January availability)</li>
+                                        <li>401(k) contribution tracking</li>
+                                        <li>HSA/FSA contributions</li>
+                                        <li>Stock option exercises</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded">✓ Tech Corp Connected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="ml-4 px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-semibold">Manage Connection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Tab -->
+        <div id="documents-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-6">📄 Document Center</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 cursor-pointer" onclick="openModal('upload-modal')">
+                        <div class="text-6xl mb-4">📤</div>
+                        <div class="text-xl font-bold mb-2">Upload Documents</div>
+                        <div class="text-gray-600">W-2, 1099, receipts, statements, analysis</div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="font-semibold">W-2 - Tech Corp</div>
+                                <span class="text-green-600">✓ Processed</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Uploaded: Dec 10, 2024</div>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="font-semibold">1099-INT - Chase Bank</div>
+                                <span class="text-green-600">✓ Processed</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Uploaded: Dec 11, 2024</div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="font-semibold">1098 - Mortgage Interest</div>
+                                <span class="text-yellow-600">⏳ Under Review</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Uploaded: Dec 12, 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dependents Tab -->
+        <div id="dependents-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">👨‍👩‍👧‍👦 Family & Dependents</h2>
+                    <button onclick="openModal('add-dependent-modal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">+ Add Dependent</button>
+                </div>
+
+                <!-- Spouse Info -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6 mb-6">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-4xl">💑</div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Spouse Information</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div><span class="font-semibold">Name:</span> Sarah Anderson</div>
+                                    <div><span class="font-semibold">SSN:</span> ***-**-4567</div>
+                                    <div><span class="font-semibold">DOB:</span> March 15, 1988</div>
+                                    <div><span class="font-semibold">Status:</span> <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Verified</span></div>
+                                </div>
+                                <div class="mt-4 p-3 bg-white rounded">
+                                    <div class="font-semibold text-sm mb-2">Filing Status:</div>
+                                    <div class="text-sm">Married Filing Jointly • Combined subscription ($49/month for family)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm">Edit Info</button>
+                    </div>
+                </div>
+
+                <!-- Dependents List -->
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-start space-x-4">
+                                <div class="text-4xl">👧</div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Emma Anderson</h4>
+                                    <div class="space-y-1 text-sm">
+                                        <div><span class="font-semibold">Relationship:</span> Daughter</div>
+                                        <div><span class="font-semibold">SSN:</span> ***-**-7890</div>
+                                        <div><span class="font-semibold">DOB:</span> July 4, 2003 (Age 21)</div>
+                                        <div><span class="font-semibold">Status:</span> Full-time college student</div>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">✓ Qualifies as Dependent</span>
+                                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">Education Credit Eligible</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 p-3 bg-gray-50 rounded text-sm">
+                                        <div class="font-semibold mb-1">Tax Benefits:</div>
+                                        <div>• American Opportunity Tax Credit: $2,500</div>
+                                        <div>• Education expense deduction available</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 text-sm">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-start space-x-4">
+                                <div class="text-4xl">👦</div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Lucas Anderson</h4>
+                                    <div class="space-y-1 text-sm">
+                                        <div><span class="font-semibold">Relationship:</span> Son</div>
+                                        <div><span class="font-semibold">SSN:</span> ***-**-3456</div>
+                                        <div><span class="font-semibold">DOB:</span> November 12, 2016 (Age 8)</div>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">✓ Qualifies as Dependent</span>
+                                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Child Tax Credit Eligible</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 p-3 bg-gray-50 rounded text-sm">
+                                        <div class="font-semibold mb-1">Tax Benefits:</div>
+                                        <div>• Child Tax Credit: $2,000</div>
+                                        <div>• Dependent Care Credit eligible (if applicable)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 text-sm">Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <div class="font-bold mb-2">💰 Total Dependent-Related Tax Benefits:</div>
+                    <div class="text-2xl font-bold text-green-600">$4,500/year in credits</div>
+                    <div class="text-sm text-gray-600 mt-2">Based on 2 qualifying dependents and education expenses</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identity Verification Tab -->
+        <div id="identity-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-6">🆔 Identity Verification (IRS Requirements)</h2>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-6">
+                    <div class="font-semibold mb-2">⚠️ IRS Identity Protection PIN (IP PIN) Recommended</div>
+                    <div class="text-sm text-gray-700">An IP PIN helps prevent tax-related identity theft. We recommend enrolling in the IRS IP PIN program.</div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Primary Taxpayer -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-bold mb-4">Primary Taxpayer - Michael Anderson</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Full Legal Name</label>
+                                <input type="text" value="Michael James Anderson" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Social Security Number</label>
+                                <input type="text" value="***-**-1234" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Date of Birth</label>
+                                <input type="text" value="May 20, 1985" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Driver's License</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" value="TX-12345678" class="flex-1 border border-gray-300 rounded px-3 py-2" readonly>
+                                    <span class="px-3 py-2 bg-green-100 text-green-800 rounded text-sm">✓ Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-semibold mb-2">IRS IP PIN (Optional)</label>
+                            <input type="text" placeholder="Enter 6-digit IP PIN if you have one" class="w-full border border-gray-300 rounded px-3 py-2">
+                            <div class="text-xs text-gray-600 mt-1">If you don't have an IP PIN, <a href="#" class="text-blue-600 hover:underline">learn how to get one</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Spouse -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-bold mb-4">Spouse - Sarah Anderson</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Full Legal Name</label>
+                                <input type="text" value="Sarah Michelle Anderson" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Social Security Number</label>
+                                <input type="text" value="***-**-4567" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Date of Birth</label>
+                                <input type="text" value="March 15, 1988" class="w-full border border-gray-300 rounded px-3 py-2" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Driver's License</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" value="TX-87654321" class="flex-1 border border-gray-300 rounded px-3 py-2" readonly>
+                                    <span class="px-3 py-2 bg-green-100 text-green-800 rounded text-sm">✓ Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="font-semibold mb-2">🔒 Your Information is Secure</div>
+                        <div class="text-sm text-gray-700">
+                            All personal information is encrypted using AES-256 encryption and stored securely in compliance with IRS Publication 1075.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div id="messages-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">💬 Messages with Your Preparer</h2>
+                    <button onclick="openModal('message-preparer-modal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">+ New Message</button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">JM</div>
+                                <div>
+                                    <div class="font-semibold">Jennifer Martinez (Your Preparer)</div>
+                                    <div class="text-sm text-gray-600">2 hours ago</div>
+                                </div>
+                            </div>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">New</span>
+                        </div>
+                        <div class="ml-13 text-gray-700">
+                            Hi Michael! I've reviewed your documents and identified several optimization opportunities. I have a few questions about your home office setup. Can we schedule a quick 15-minute call tomorrow?
+                        </div>
+                        <div class="ml-13 mt-3 flex space-x-3">
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm">Reply</button>
+                            <button onclick="openModal('schedule-modal')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 text-sm">Schedule Call</button>
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-gray-300 bg-gray-50 p-4 rounded">
+                        <div class="flex items-start space-x-3 mb-2">
+                            <div class="w-10 h-10 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold">MA</div>
+                            <div>
+                                <div class="font-semibold">You</div>
+                                <div class="text-sm text-gray-600">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="ml-13 text-gray-700">
+                            I just uploaded my 1098 mortgage interest statement. Let me know if you need anything else!
+                        </div>
+                        <div class="ml-13 mt-2 flex items-center space-x-2 text-sm">
+                            <span class="text-gray-600">📎 Attachment:</span>
+                            <span class="text-blue-600">1098-Mortgage-2024.pdf</span>
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-green-500 bg-green-50 p-4 rounded">
+                        <div class="flex items-start space-x-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">JM</div>
+                            <div>
+                                <div class="font-semibold">Jennifer Martinez</div>
+                                <div class="text-sm text-gray-600">1 day ago</div>
+                            </div>
+                        </div>
+                        <div class="ml-13 text-gray-700">
+                            Great news! I've completed the preliminary review of your return. You're on track for a $2,340 refund. I'm now working on the optimization strategies we discussed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Tab -->
+        <div id="subscription-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-6">💳 Subscription & Billing</h2>
+
+                <!-- Current Plan -->
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg p-6 mb-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Family Plan</h3>
+                            <div class="text-lg opacity-90">$49/month</div>
+                            <div class="mt-4 space-y-2 text-sm">
+                                <div>✓ Covers you and your spouse</div>
+                                <div>✓ Unlimited dependents</div>
+                                <div>✓ Full tax preparation service</div>
+                                <div>✓ Dedicated tax professional</div>
+                                <div>✓ AI-powered optimizations</div>
+                                <div>✓ Audit protection</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-4 py-2 bg-white text-blue-600 rounded-lg font-semibold">Current Plan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upgrade Options -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="border-2 border-gray-200 rounded-lg p-6">
+                        <h4 class="text-xl font-bold mb-2">Basic</h4>
+                        <div class="text-3xl font-bold mb-4">$29<span class="text-lg text-gray-600">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Individual filer only</div>
+                            <div>✓ Basic tax preparation</div>
+                            <div>✓ Email support</div>
+                            <div>✗ No spouse coverage</div>
+                            <div>✗ No optimization</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gray-200 text-gray-600 rounded-lg cursor-not-allowed" disabled>Not Available</button>
+                    </div>
+
+                    <div class="border-2 border-blue-500 rounded-lg p-6 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-blue-500 text-white rounded-full text-xs font-semibold">Current</div>
+                        <h4 class="text-xl font-bold mb-2">Family</h4>
+                        <div class="text-3xl font-bold mb-4">$49<span class="text-lg text-gray-600">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Married filing jointly</div>
+                            <div>✓ Unlimited dependents</div>
+                            <div>✓ Full preparation</div>
+                            <div>✓ Dedicated preparer</div>
+                            <div>✓ AI optimization</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gray-200 text-gray-600 rounded-lg cursor-not-allowed" disabled>Current Plan</button>
+                    </div>
+
+                    <div class="border-2 border-yellow-500 rounded-lg p-6 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-yellow-500 text-white rounded-full text-xs font-semibold">⭐ Premium</div>
+                        <h4 class="text-xl font-bold mb-2">Premium</h4>
+                        <div class="text-3xl font-bold mb-4">$99<span class="text-lg text-gray-600">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Everything in Family</div>
+                            <div>✓ Multi-state filing</div>
+                            <div>✓ Investment optimization</div>
+                            <div>✓ Business tax support</div>
+                            <div>✓ Priority support</div>
+                            <div>✓ Tax planning sessions</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-semibold">Upgrade Now</button>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-bold mb-4">Payment Method</h3>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-4xl">💳</div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Visa ending in 4242</div>
+                            <div class="text-sm text-gray-600">Expires 12/2025</div>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200">Update</button>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-600">
+                        Next billing date: January 1, 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-6">⚙️ Account Settings</h2>
+                <div class="space-y-6">
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-bold mb-4">Profile Information</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Email</label>
+                                <input type="email" value="michael.anderson@example.com" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Phone</label>
+                                <input type="tel" value="(555) 123-4567" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-bold mb-4">Notifications</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3">
+                                <input type="checkbox" checked class="w-5 h-5">
+                                <span>Email me when my preparer sends a message</span>
+                            </label>
+                            <label class="flex items-center space-x-3">
+                                <input type="checkbox" checked class="w-5 h-5">
+                                <span>Notify me of document requests</span>
+                            </label>
+                            <label class="flex items-center space-x-3">
+                                <input type="checkbox" checked class="w-5 h-5">
+                                <span>Send tax deadline reminders</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Message Preparer Modal -->
+    <div id="message-preparer-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" onclick="if(event.target===this) closeModal('message-preparer-modal')">
+        <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">💬 Message Your Preparer</h3>
+                    <button onclick="closeModal('message-preparer-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div class="mt-2 text-sm text-gray-600">Jennifer Martinez - CPA, EA</div>
+            </div>
+            <div class="p-6">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Subject</label>
+                        <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="What's your message about?">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Message</label>
+                        <textarea rows="6" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="Type your message here..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Attach Files (Optional)</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                            <div class="text-4xl mb-2">📎</div>
+                            <div class="text-sm text-gray-600">Drag files here or click to browse</div>
+                            <div class="text-xs text-gray-500 mt-1">Supported: PDF, JPG, PNG, XLSX, CSV (Max 10MB each)</div>
+                            <input type="file" multiple class="hidden" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.csv">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">Send Message</button>
+                        <button type="button" onclick="closeModal('message-preparer-modal')" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" onclick="if(event.target===this) closeModal('upload-modal')">
+        <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full mx-4" onclick="event.stopPropagation()">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">📤 Upload Documents</h3>
+                    <button onclick="closeModal('upload-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center mb-4">
+                    <div class="text-6xl mb-4">📄</div>
+                    <div class="text-lg font-semibold mb-2">Drop files here or click to browse</div>
+                    <div class="text-sm text-gray-600">W-2, 1099, receipts, statements, analysis, charts</div>
+                    <input type="file" multiple class="hidden">
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-sm">
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">W-2 Forms</button>
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">1099 Forms</button>
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">Receipts</button>
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">Statements</button>
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">Analysis</button>
+                    <button class="px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50">Other</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div id="schedule-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" onclick="if(event.target===this) closeModal('schedule-modal')">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4" onclick="event.stopPropagation()">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">📅 Schedule Meeting</h3>
+                    <button onclick="closeModal('schedule-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="text-center text-gray-600 py-8">
+                    Calendar integration coming soon!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Dependent Modal -->
+    <div id="add-dependent-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" onclick="if(event.target===this) closeModal('add-dependent-modal')">
+        <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full mx-4" onclick="event.stopPropagation()">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">➕ Add Dependent</h3>
+                    <button onclick="closeModal('add-dependent-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">First Name</label>
+                            <input type="text" class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Last Name</label>
+                            <input type="text" class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Social Security Number</label>
+                        <input type="text" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="XXX-XX-XXXX">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Date of Birth</label>
+                        <input type="date" class="w-full border border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Relationship</label>
+                        <select class="w-full border border-gray-300 rounded px-3 py-2">
+                            <option>Son</option>
+                            <option>Daughter</option>
+                            <option>Stepson</option>
+                            <option>Stepdaughter</option>
+                            <option>Parent</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">Add Dependent</button>
+                        <button type="button" onclick="closeModal('add-dependent-modal')" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscription-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" onclick="if(event.target===this) closeModal('subscription-modal')">
+        <div class="bg-white rounded-lg shadow-2xl max-w-4xl w-full mx-4" onclick="event.stopPropagation()">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">⭐ Upgrade Your Plan</h3>
+                    <button onclick="closeModal('subscription-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="border-2 border-gray-200 rounded-lg p-6">
+                        <h4 class="text-xl font-bold mb-2">Basic</h4>
+                        <div class="text-3xl font-bold mb-4">$29<span class="text-lg">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Individual filer</div>
+                            <div>✓ Basic prep</div>
+                            <div>✗ No optimization</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gray-200 rounded">Select</button>
+                    </div>
+                    <div class="border-2 border-blue-500 rounded-lg p-6 bg-blue-50">
+                        <div class="text-center mb-2"><span class="px-3 py-1 bg-blue-500 text-white rounded-full text-xs">Current</span></div>
+                        <h4 class="text-xl font-bold mb-2">Family</h4>
+                        <div class="text-3xl font-bold mb-4">$49<span class="text-lg">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Joint filing</div>
+                            <div>✓ Unlimited deps</div>
+                            <div>✓ AI optimization</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-blue-600 text-white rounded" disabled>Current Plan</button>
+                    </div>
+                    <div class="border-2 border-yellow-500 rounded-lg p-6">
+                        <div class="text-center mb-2"><span class="px-3 py-1 bg-yellow-500 text-white rounded-full text-xs">⭐ Best Value</span></div>
+                        <h4 class="text-xl font-bold mb-2">Premium</h4>
+                        <div class="text-3xl font-bold mb-4">$99<span class="text-lg">/mo</span></div>
+                        <div class="space-y-2 text-sm mb-6">
+                            <div>✓ Everything +</div>
+                            <div>✓ Multi-state</div>
+                            <div>✓ Business support</div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">Upgrade</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+
+            // Add active class to clicked button
+            event.target.classList.add('tab-active');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.getElementById(modalId).classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

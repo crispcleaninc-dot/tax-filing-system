@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Dashboard System - Interactive Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none !important; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-white">Tax Dashboard System</h1>
+                    <span class="text-white text-sm opacity-75">Interactive Demo</span>
+                </div>
+                <div id="current-role" class="px-4 py-2 bg-white bg-opacity-20 rounded-lg text-white font-semibold"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Role Selector -->
+    <div class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center space-x-2">
+                <span class="text-gray-700 font-semibold mr-4">Select User Role:</span>
+                <button onclick="switchRole('taxpayer')" class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 font-medium transition">
+                    👤 Taxpayer
+                </button>
+                <button onclick="switchRole('business')" class="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 font-medium transition">
+                    🏢 Business Owner
+                </button>
+                <button onclick="switchRole('professional')" class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 font-medium transition">
+                    💼 Tax Professional
+                </button>
+                <button onclick="switchRole('admin')" class="px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 font-medium transition">
+                    ⚙️ Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- Taxpayer Dashboard -->
+        <div id="taxpayer-dashboard" class="dashboard hidden">
+            <div class="space-y-6 fade-in">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white">
+                    <h2 class="text-3xl font-bold">Personal Tax Dashboard</h2>
+                    <p class="mt-1 opacity-90">Tax Year 2024 • Filing Status: Married Filing Jointly</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Total Income</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">$125,450</div>
+                        <div class="text-sm text-green-600 mt-1">↑ 8% from last year</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Tax Withheld</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">$24,680</div>
+                        <div class="text-sm text-gray-500 mt-1">Federal & State</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Estimated Refund</div>
+                        <div class="text-3xl font-bold text-green-600 mt-2">$2,340</div>
+                        <div class="text-sm text-gray-500 mt-1">Projected</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Filing Progress</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">78%</div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Income Sources -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Income Sources</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-blue-50 rounded">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">💼</span>
+                                    <div>
+                                        <div class="font-semibold">W-2 Income</div>
+                                        <div class="text-sm text-gray-600">Tech Corp</div>
+                                    </div>
+                                </div>
+                                <div class="text-lg font-bold">$115,000</div>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-green-50 rounded">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">📋</span>
+                                    <div>
+                                        <div class="font-semibold">1099 Income</div>
+                                        <div class="text-sm text-gray-600">Freelance Work</div>
+                                    </div>
+                                </div>
+                                <div class="text-lg font-bold">$8,500</div>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-purple-50 rounded">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">📈</span>
+                                    <div>
+                                        <div class="font-semibold">Investment Income</div>
+                                        <div class="text-sm text-gray-600">Dividends & Interest</div>
+                                    </div>
+                                </div>
+                                <div class="text-lg font-bold">$1,950</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">💡 Optimization Recommendations</h3>
+                        <div class="space-y-3">
+                            <div class="p-4 border-l-4 border-green-500 bg-green-50 rounded">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">Maximize 401(k) Contributions</div>
+                                        <div class="text-sm text-gray-600 mt-1">You're contributing $15,000. Increase to $23,000 limit.</div>
+                                        <div class="text-lg font-bold text-green-600 mt-2">Save $2,400</div>
+                                    </div>
+                                    <button class="ml-4 px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700">Apply</button>
+                                </div>
+                            </div>
+                            <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">Claim Home Office Deduction</div>
+                                        <div class="text-sm text-gray-600 mt-1">Based on your WFH pattern, claim 200 sq ft.</div>
+                                        <div class="text-lg font-bold text-blue-600 mt-2">Save $1,500</div>
+                                    </div>
+                                    <button class="ml-4 px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">Review</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Status -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">📄 Document Status</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-4 border border-green-200 rounded-lg bg-green-50">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-semibold">W-2 Forms</span>
+                                <span class="text-green-600">✓</span>
+                            </div>
+                            <div class="text-sm text-gray-600">2 received</div>
+                        </div>
+                        <div class="p-4 border border-green-200 rounded-lg bg-green-50">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-semibold">1099 Forms</span>
+                                <span class="text-green-600">✓</span>
+                            </div>
+                            <div class="text-sm text-gray-600">3 received</div>
+                        </div>
+                        <div class="p-4 border border-yellow-200 rounded-lg bg-yellow-50">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-semibold">Deductions</span>
+                                <span class="text-yellow-600">⋯</span>
+                            </div>
+                            <div class="text-sm text-gray-600">In progress</div>
+                        </div>
+                        <div class="p-4 border border-red-200 rounded-lg bg-red-50">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-semibold">Health Ins</span>
+                                <span class="text-red-600">!</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Missing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Owner Dashboard -->
+        <div id="business-dashboard" class="dashboard hidden">
+            <div class="space-y-6 fade-in">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-lg shadow-lg p-6 text-white">
+                    <h2 class="text-3xl font-bold">Business Dashboard</h2>
+                    <p class="mt-1 opacity-90">Tech Startup LLC • Tax Year 2024</p>
+                </div>
+
+                <!-- Business Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Gross Revenue</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">$850K</div>
+                        <div class="text-sm text-green-600 mt-1">↑ 23% YoY</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Total Expenses</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">$620K</div>
+                        <div class="text-sm text-gray-500 mt-1">73% of revenue</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Net Profit</div>
+                        <div class="text-3xl font-bold text-green-600 mt-2">$230K</div>
+                        <div class="text-sm text-gray-500 mt-1">27% margin</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Employees</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">12</div>
+                        <div class="text-sm text-blue-600 mt-1">+3 this year</div>
+                    </div>
+                </div>
+
+                <!-- Payroll & Tax Planning -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">💰 Payroll Overview</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center pb-3 border-b">
+                                <span class="text-gray-600">YTD Gross Payroll</span>
+                                <span class="font-bold text-lg">$480,000</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b">
+                                <span class="text-gray-600">Employer Taxes</span>
+                                <span class="font-bold text-lg">$72,000</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b">
+                                <span class="text-gray-600">Benefits Cost</span>
+                                <span class="font-bold text-lg">$48,000</span>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded">
+                                <div class="text-sm text-gray-600 mb-1">Next Payroll</div>
+                                <div class="font-semibold">December 15, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">📊 Tax Planning</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-green-50 border border-green-200 rounded">
+                                <div class="font-semibold text-green-900">Consider S-Corp Election</div>
+                                <div class="text-sm text-gray-600 mt-1">Could save $18,000/year in self-employment taxes</div>
+                                <button class="mt-3 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 text-sm">Learn More</button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Estimated Tax Liability</span>
+                                    <span class="font-bold">$68,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">QBI Deduction (20%)</span>
+                                    <span class="font-bold text-green-600">-$46,000</span>
+                                </div>
+                                <div class="flex justify-between text-lg">
+                                    <span class="font-semibold">Net Tax</span>
+                                    <span class="font-bold">$22,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employees Table -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">👥 Employees (12)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">YTD Gross</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap">Sarah Chen</td><td class="px-6 py-4">Engineering</td><td class="px-6 py-4 font-semibold">$95,000</td><td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap">Michael Johnson</td><td class="px-6 py-4">Sales</td><td class="px-6 py-4 font-semibold">$78,500</td><td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap">Emily Rodriguez</td><td class="px-6 py-4">Marketing</td><td class="px-6 py-4 font-semibold">$65,000</td><td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap">David Kim</td><td class="px-6 py-4">Engineering</td><td class="px-6 py-4 font-semibold">$88,000</td><td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Professional Dashboard -->
+        <div id="professional-dashboard" class="dashboard hidden">
+            <div class="space-y-6 fade-in">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
+                    <h2 class="text-3xl font-bold">Tax Professional Dashboard</h2>
+                    <p class="mt-1 opacity-90">Client Portfolio Management</p>
+                </div>
+
+                <!-- Pro Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Total Clients</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">68</div>
+                        <div class="text-sm text-blue-600 mt-1">12 active</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Pending Returns</div>
+                        <div class="text-3xl font-bold text-orange-600 mt-2">15</div>
+                        <div class="text-sm text-gray-500 mt-1">Due soon: 5</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Filed YTD</div>
+                        <div class="text-3xl font-bold text-green-600 mt-2">142</div>
+                        <div class="text-sm text-green-600 mt-1">↑ 18% vs 2023</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Billable Hours</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">228</div>
+                        <div class="text-sm text-gray-500 mt-1">This month</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Revenue MTD</div>
+                        <div class="text-3xl font-bold text-purple-600 mt-2">$34K</div>
+                        <div class="text-sm text-gray-500 mt-1">Target: $40K</div>
+                    </div>
+                </div>
+
+                <!-- Client Pipeline -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">📋 Work Pipeline</h3>
+                    <div class="grid grid-cols-5 gap-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="font-semibold text-gray-900 mb-2">Intake (8)</div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-blue-500">
+                                    <div class="font-medium text-sm">John Doe</div>
+                                    <div class="text-xs text-gray-600">Individual</div>
+                                </div>
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-blue-500">
+                                    <div class="font-medium text-sm">ABC Corp</div>
+                                    <div class="text-xs text-gray-600">Business</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="font-semibold text-gray-900 mb-2">Data Collection (12)</div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-yellow-500">
+                                    <div class="font-medium text-sm">Jane Smith</div>
+                                    <div class="text-xs text-gray-600">W-2 missing</div>
+                                </div>
+                                <div class="text-sm text-gray-500">+11 more</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="font-semibold text-gray-900 mb-2">Preparation (18)</div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-purple-500">
+                                    <div class="font-medium text-sm">Tech LLC</div>
+                                    <div class="text-xs text-gray-600">In progress</div>
+                                </div>
+                                <div class="text-sm text-gray-500">+17 more</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="font-semibold text-gray-900 mb-2">Review (9)</div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-orange-500">
+                                    <div class="font-medium text-sm">Sarah Lee</div>
+                                    <div class="text-xs text-gray-600">Final review</div>
+                                </div>
+                                <div class="text-sm text-gray-500">+8 more</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="font-semibold text-gray-900 mb-2">Ready to File (6)</div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-green-500">
+                                    <div class="font-medium text-sm">Mike Chen</div>
+                                    <div class="text-xs text-gray-600">Approved</div>
+                                </div>
+                                <div class="text-sm text-gray-500">+5 more</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priority Tasks -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">⚡ Priority Tasks</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                            <div class="flex-1">
+                                <div class="font-semibold">Complete Schedule C - ABC Corp</div>
+                                <div class="text-sm text-gray-600">Due in 2 days</div>
+                            </div>
+                            <span class="px-3 py-1 bg-red-600 text-white rounded-full text-xs font-semibold">Critical</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                            <div class="flex-1">
+                                <div class="font-semibold">Review 1040 - Sarah Johnson</div>
+                                <div class="text-sm text-gray-600">Due in 5 days</div>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-600 text-white rounded-full text-xs font-semibold">High</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+                            <div class="flex-1">
+                                <div class="font-semibold">Client meeting - Tech Startup LLC</div>
+                                <div class="text-sm text-gray-600">Tomorrow 2:00 PM</div>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-semibold">Medium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="dashboard hidden">
+            <div class="space-y-6 fade-in">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-red-500 to-red-600 rounded-lg shadow-lg p-6 text-white">
+                    <h2 class="text-3xl font-bold">Admin Control Panel</h2>
+                    <p class="mt-1 opacity-90">System-wide Management & Analytics</p>
+                </div>
+
+                <!-- System Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Total Users</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">1,248</div>
+                        <div class="text-sm text-green-600 mt-1">↑ 12% this month</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">Active Businesses</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">386</div>
+                        <div class="text-sm text-blue-600 mt-1">+42 new</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">MRR</div>
+                        <div class="text-3xl font-bold text-green-600 mt-2">$142K</div>
+                        <div class="text-sm text-green-600 mt-1">↑ 18% growth</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="text-sm text-gray-600">API Uptime</div>
+                        <div class="text-3xl font-bold text-gray-900 mt-2">99.98%</div>
+                        <div class="text-sm text-green-600 mt-1">✓ Healthy</div>
+                    </div>
+                </div>
+
+                <!-- System Health -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">🏥 System Health</h3>
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="relative w-40 h-40">
+                                <svg class="transform -rotate-90 w-40 h-40">
+                                    <circle cx="80" cy="80" r="70" stroke="#e5e7eb" stroke-width="10" fill="transparent"/>
+                                    <circle cx="80" cy="80" r="70" stroke="#10b981" stroke-width="10" fill="transparent" stroke-dasharray="439.6" stroke-dashoffset="44" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <div class="text-4xl font-bold">98</div>
+                                    <div class="text-sm text-gray-600">Health Score</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">API Server</span>
+                                </div>
+                                <span class="font-semibold">100%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">Database</span>
+                                </div>
+                                <span class="font-semibold">98%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">Integration Services</span>
+                                </div>
+                                <span class="font-semibold">95%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">🔗 Integration Health</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 border rounded-lg">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center">
+                                        <span class="text-2xl mr-3">🏢</span>
+                                        <div>
+                                            <div class="font-semibold">Finch Payroll</div>
+                                            <div class="text-sm text-gray-600">245 connections</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <div class="text-sm text-gray-600">Success Rate: 99.2%</div>
+                            </div>
+                            <div class="p-4 border rounded-lg">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center">
+                                        <span class="text-2xl mr-3">📊</span>
+                                        <div>
+                                            <div class="font-semibold">QuickBooks</div>
+                                            <div class="text-sm text-gray-600">189 connections</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <div class="text-sm text-gray-600">Success Rate: 97.8%</div>
+                            </div>
+                            <div class="p-4 border rounded-lg">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center">
+                                        <span class="text-2xl mr-3">🏦</span>
+                                        <div>
+                                            <div class="font-semibold">Plaid Banking</div>
+                                            <div class="text-sm text-gray-600">512 connections</div>
+                                        </div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <div class="text-sm text-gray-600">Success Rate: 98.5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">👥 Recent User Activity</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Active</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium">john.doe@example.com</div>
+                                        <div class="text-sm text-gray-600">John Doe</div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">Taxpayer</span></td>
+                                    <td class="px-6 py-4 text-sm">2 min ago</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td>
+                                    <td class="px-6 py-4"><button class="text-blue-600 hover:text-blue-800 text-sm">Manage</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium">sarah@techcorp.com</div>
+                                        <div class="text-sm text-gray-600">Sarah Chen</div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Business</span></td>
+                                    <td class="px-6 py-4 text-sm">15 min ago</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td>
+                                    <td class="px-6 py-4"><button class="text-blue-600 hover:text-blue-800 text-sm">Manage</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium">jennifer@tax.com</div>
+                                        <div class="text-sm text-gray-600">Jennifer Martinez</div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-purple-100 text-purple-800 rounded-full">Tax Pro</span></td>
+                                    <td class="px-6 py-4 text-sm">1 hour ago</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Active</span></td>
+                                    <td class="px-6 py-4"><button class="text-blue-600 hover:text-blue-800 text-sm">Manage</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-6 text-center text-gray-600 text-sm">
+            <p>Tax Dashboard System - Interactive Demo • Built with React, Node.js, PostgreSQL, and Tailwind CSS</p>
+            <p class="mt-2">💡 To run the full application with backend API, install Node.js and PostgreSQL - See QUICK_START.md</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize with taxpayer dashboard
+        window.addEventListener('DOMContentLoaded', () => {
+            switchRole('taxpayer');
+        });
+
+        function switchRole(role) {
+            // Hide all dashboards
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.add('hidden'));
+
+            // Show selected dashboard
+            const dashboards = {
+                'taxpayer': 'taxpayer-dashboard',
+                'business': 'business-dashboard',
+                'professional': 'professional-dashboard',
+                'admin': 'admin-dashboard'
+            };
+
+            const roleLabels = {
+                'taxpayer': '👤 Taxpayer',
+                'business': '🏢 Business Owner',
+                'professional': '💼 Tax Professional',
+                'admin': '⚙️ Administrator'
+            };
+
+            document.getElementById(dashboards[role]).classList.remove('hidden');
+            document.getElementById('current-role').textContent = roleLabels[role];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS Tax Middleware - Full Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none; }
+        .toast {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-900">FPS Tax Middleware</h1>
+                </div>
+                <div id="user-info" class="hidden">
+                    <div class="flex items-center space-x-4">
+                        <span id="user-email" class="text-sm text-gray-600"></span>
+                        <span id="user-role" class="px-3 py-1 text-xs font-semibold rounded-full"></span>
+                        <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Welcome Screen -->
+            <div id="welcome-screen">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Welcome to FPS Tax Middleware</h2>
+                    <p class="text-xl text-gray-600 mb-8">Complete Tax Processing & Document Management System</p>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="showScreen('login-screen')" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">
+                            Sign In
+                        </button>
+                        <button onclick="showScreen('register-screen')" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feature Overview -->
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="text-blue-600 mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Secure Authentication</h3>
+                        <p class="text-gray-600">JWT-based authentication with role-based access control for admins, preparers, and taxpayers.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="text-green-600 mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">File Upload & Processing</h3>
+                        <p class="text-gray-600">Direct S3 uploads with real-time processing status. Support for PDFs, images, and tax documents.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="text-purple-600 mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">User Management</h3>
+                        <p class="text-gray-600">Complete profile management with admin controls for user oversight and permissions.</p>
+                    </div>
+                </div>
+
+                <!-- API Status -->
+                <div class="mt-12 bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-4">Backend API Status</h3>
+                    <div id="api-status-info">
+                        <button onclick="checkAPIStatus()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            Check API Health
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Screen -->
+            <div id="login-screen" class="hidden">
+                <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold mb-6">Sign In</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="login-email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="you@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="login-password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">
+                            Sign In
+                        </button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <button onclick="showScreen('register-screen')" class="text-blue-600 hover:text-blue-700">
+                            Don't have an account? Sign up
+                        </button>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button onclick="showScreen('welcome-screen')" class="text-gray-600 hover:text-gray-700">
+                            ← Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Screen -->
+            <div id="register-screen" class="hidden">
+                <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold mb-6">Create Account</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="register-email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="you@example.com">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="register-password" required minlength="8" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Min 8 characters">
+                            <p class="text-xs text-gray-500 mt-1">Must be at least 8 characters</p>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                            <select id="register-role" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="taxpayer">Individual Taxpayer</option>
+                                <option value="preparer">Tax Preparer</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">
+                            Create Account
+                        </button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <button onclick="showScreen('login-screen')" class="text-blue-600 hover:text-blue-700">
+                            Already have an account? Sign in
+                        </button>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button onclick="showScreen('welcome-screen')" class="text-gray-600 hover:text-gray-700">
+                            ← Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Screen -->
+            <div id="dashboard-screen" class="hidden">
+                <h2 class="text-3xl font-bold mb-6">Dashboard</h2>
+                
+                <!-- User Profile Card -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4">Profile Information</h3>
+                    <div id="profile-info">
+                        <div class="flex justify-center">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Upload Section -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4">Upload Documents</h3>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                        <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleFileSelect(event)">
+                        <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="text-lg font-medium text-gray-900 mb-2">Drop files here or click to upload</p>
+                        <p class="text-sm text-gray-600 mb-4">PDF, JPG, PNG up to 50MB</p>
+                        <button onclick="document.getElementById('file-input').click()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            Choose File
+                        </button>
+                    </div>
+                    
+                    <!-- Upload Progress -->
+                    <div id="upload-progress" class="hidden mt-4">
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span id="upload-filename" class="text-sm font-medium text-gray-900"></span>
+                                <span id="upload-percentage" class="text-sm text-gray-600">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="upload-bar" class="progress-bar bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p id="upload-status" class="text-xs text-gray-500 mt-2">Uploading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Controls (Only for admins) -->
+                <div id="admin-section" class="hidden bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">Admin Controls</h3>
+                    <button onclick="fetchAllUsers()" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 mb-4">
+                        View All Users
+                    </button>
+                    <div id="users-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'https://www.crisp-cleans.com/api/v1';
+        
+        // State Management
+        let currentUser = null;
+        let authToken = null;
+
+        // Initialize
+        window.onload = function() {
+            checkExistingAuth();
+        };
+
+        // Check for existing authentication
+        function checkExistingAuth() {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                authToken = token;
+                currentUser = JSON.parse(user);
+                showDashboard();
+            }
+        }
+
+        // Screen Management
+        function showScreen(screenId) {
+            const screens = ['welcome-screen', 'login-screen', 'register-screen', 'dashboard-screen'];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'info') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${colors[type]} text-white px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 min-w-[300px]`;
+            toast.innerHTML = `
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span class="flex-1">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            `;
+
+            document.getElementById('toast-container').appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // API Health Check
+        async function checkAPIStatus() {
+            const statusDiv = document.getElementById('api-status-info');
+            statusDiv.innerHTML = '<div class="flex justify-center"><div class="spinner"></div></div>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                statusDiv.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                            <span class="font-semibold">API Status: ${data.status}</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Service: ${data.service}</p>
+                        <p class="text-sm text-gray-600">Version: ${data.version}</p>
+                        <p class="text-sm text-gray-600">Database: ${data.database}</p>
+                        <p class="text-xs text-gray-500">Last checked: ${new Date().toLocaleTimeString()}</p>
+                    </div>
+                `;
+                showToast('API is healthy and ready!', 'success');
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                            <span class="font-semibold">API Status: Error</span>
+                        </div>
+                        <p class="text-sm text-red-600">${error.message}</p>
+                    </div>
+                `;
+                showToast('Failed to connect to API', 'error');
+            }
+        }
+
+        // Handle Login
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Login failed');
+                }
+
+                const data = await response.json();
+                
+                // Store authentication
+                authToken = data.token;
+                currentUser = data.user;
+                localStorage.setItem('auth_token', authToken);
+                localStorage.setItem('user', JSON.stringify(currentUser));
+
+                showToast('Login successful!', 'success');
+                showDashboard();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Handle Register
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const role = document.getElementById('register-role').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password, role })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Registration failed');
+                }
+
+                const data = await response.json();
+                
+                // Store authentication
+                authToken = data.token;
+                currentUser = data.user;
+                localStorage.setItem('auth_token', authToken);
+                localStorage.setItem('user', JSON.stringify(currentUser));
+
+                showToast('Account created successfully!', 'success');
+                showDashboard();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Show Dashboard
+        async function showDashboard() {
+            showScreen('dashboard-screen');
+            
+            // Update header
+            document.getElementById('user-info').classList.remove('hidden');
+            document.getElementById('user-email').textContent = currentUser.email;
+            
+            const roleSpan = document.getElementById('user-role');
+            roleSpan.textContent = currentUser.role.toUpperCase();
+            const roleColors = {
+                admin: 'bg-purple-100 text-purple-800',
+                preparer: 'bg-blue-100 text-blue-800',
+                taxpayer: 'bg-green-100 text-green-800'
+            };
+            roleSpan.className = `px-3 py-1 text-xs font-semibold rounded-full ${roleColors[currentUser.role]}`;
+
+            // Show admin section if admin
+            if (currentUser.role === 'admin') {
+                document.getElementById('admin-section').classList.remove('hidden');
+            }
+
+            // Fetch and display profile
+            await fetchProfile();
+        }
+
+        // Fetch User Profile
+        async function fetchProfile() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch profile');
+                }
+
+                const data = await response.json();
+                
+                document.getElementById('profile-info').innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">User ID</label>
+                            <p class="mt-1 text-sm text-gray-900">${data.user.userId}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <p class="mt-1 text-sm text-gray-900">${data.user.email}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Role</label>
+                            <p class="mt-1 text-sm text-gray-900">${data.user.role}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Token Expires</label>
+                            <p class="mt-1 text-sm text-gray-900">${new Date(data.user.exp * 1000).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('profile-info').innerHTML = `
+                    <p class="text-red-600">Error loading profile: ${error.message}</p>
+                `;
+            }
+        }
+
+        // Handle File Select
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file size (50MB)
+            if (file.size > 50 * 1024 * 1024) {
+                showToast('File size exceeds 50MB limit', 'error');
+                return;
+            }
+
+            uploadFile(file);
+        }
+
+        // Upload File
+        async function uploadFile(file) {
+            const progressDiv = document.getElementById('upload-progress');
+            const filenameSpan = document.getElementById('upload-filename');
+            const percentageSpan = document.getElementById('upload-percentage');
+            const progressBar = document.getElementById('upload-bar');
+            const statusSpan = document.getElementById('upload-status');
+
+            progressDiv.classList.remove('hidden');
+            filenameSpan.textContent = file.name;
+
+            try {
+                // Step 1: Request upload URL
+                statusSpan.textContent = 'Requesting upload URL...';
+                const urlResponse = await fetch(`${API_BASE_URL}/ingest/upload`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fileName: file.name,
+                        fileType: file.type,
+                        fileSize: file.size
+                    })
+                });
+
+                if (!urlResponse.ok) {
+                    throw new Error('Failed to get upload URL');
+                }
+
+                const { uploadUrl, uploadKey } = await urlResponse.json();
+
+                // Step 2: Upload to S3
+                statusSpan.textContent = 'Uploading to cloud storage...';
+                const xhr = new XMLHttpRequest();
+
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const percentage = Math.round((e.loaded / e.total) * 100);
+                        percentageSpan.textContent = `${percentage}%`;
+                        progressBar.style.width = `${percentage}%`;
+                    }
+                });
+
+                xhr.addEventListener('load', async () => {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        statusSpan.textContent = 'Processing file...';
+                        
+                        // Step 3: Poll for status
+                        await pollUploadStatus(uploadKey);
+                    } else {
+                        throw new Error('Upload failed');
+                    }
+                });
+
+                xhr.addEventListener('error', () => {
+                    throw new Error('Upload failed');
+                });
+
+                xhr.open('PUT', uploadUrl);
+                xhr.setRequestHeader('Content-Type', file.type);
+                xhr.send(file);
+
+            } catch (error) {
+                statusSpan.textContent = `Error: ${error.message}`;
+                statusSpan.className = 'text-xs text-red-500 mt-2';
+                showToast(`Upload failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Poll Upload Status
+        async function pollUploadStatus(uploadKey, attempts = 0) {
+            const maxAttempts = 30;
+            const statusSpan = document.getElementById('upload-status');
+
+            if (attempts >= maxAttempts) {
+                statusSpan.textContent = 'Processing timeout';
+                statusSpan.className = 'text-xs text-red-500 mt-2';
+                showToast('File processing timeout', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/ingest/status?uploadKey=${encodeURIComponent(uploadKey)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to check status');
+                }
+
+                const data = await response.json();
+
+                if (data.status === 'completed') {
+                    statusSpan.textContent = 'Upload complete!';
+                    statusSpan.className = 'text-xs text-green-600 mt-2';
+                    showToast('File uploaded and processed successfully!', 'success');
+                    
+                    // Hide progress after 3 seconds
+                    setTimeout(() => {
+                        document.getElementById('upload-progress').classList.add('hidden');
+                        document.getElementById('file-input').value = '';
+                    }, 3000);
+                } else if (data.status === 'failed') {
+                    statusSpan.textContent = `Processing failed: ${data.error || 'Unknown error'}`;
+                    statusSpan.className = 'text-xs text-red-500 mt-2';
+                    showToast('File processing failed', 'error');
+                } else {
+                    // Still processing, poll again
+                    setTimeout(() => pollUploadStatus(uploadKey, attempts + 1), 2000);
+                }
+            } catch (error) {
+                statusSpan.textContent = `Error checking status: ${error.message}`;
+                statusSpan.className = 'text-xs text-red-500 mt-2';
+            }
+        }
+
+        // Fetch All Users (Admin Only)
+        async function fetchAllUsers() {
+            const usersDiv = document.getElementById('users-list');
+            usersDiv.innerHTML = '<div class="flex justify-center"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/user/list`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    if (response.status === 403) {
+                        throw new Error('Access denied - Admin only');
+                    }
+                    throw new Error('Failed to fetch users');
+                }
+
+                const data = await response.json();
+                
+                usersDiv.innerHTML = `
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-semibold mb-2">Users List Response:</h4>
+                        <pre class="text-xs bg-white p-3 rounded overflow-auto">${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+                showToast('Users list retrieved', 'success');
+            } catch (error) {
+                usersDiv.innerHTML = `
+                    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+                        ${error.message}
+                    </div>
+                `;
+                showToast(error.message, 'error');
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user');
+            authToken = null;
+            currentUser = null;
+            
+            document.getElementById('user-info').classList.add('hidden');
+            showScreen('welcome-screen');
+            showToast('Logged out successfully', 'success');
+        }
+    </script>
+</body>
+</html>

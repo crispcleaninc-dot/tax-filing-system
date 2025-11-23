@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Professional Dashboard - Tax Filing System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .stat-card { transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-4px); }
+        .client-card { transition: all 0.2s; cursor: move; }
+        .client-card:hover { shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .workflow-column { min-height: 400px; }
+        .timer-active { animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-user-tie text-3xl text-green-600"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Tax Professional Dashboard</h1>
+                        <p class="text-sm text-gray-500">Chen Tax Services, CPA</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Active Timer -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg px-4 py-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="h-2 w-2 bg-green-600 rounded-full timer-active"></div>
+                            <span class="text-sm font-medium text-gray-900">John Smith - Tax Review</span>
+                            <span class="text-sm text-green-600 font-mono">1:23:45</span>
+                            <button class="text-red-600 hover:text-red-700 ml-2">
+                                <i class="fas fa-stop-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="relative p-2 text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=10b981&color=fff" class="h-10 w-10 rounded-full" alt="User">
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Sarah Chen, CPA</p>
+                                <p class="text-xs text-gray-500">Tax Professional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button onclick="switchTab('dashboard')" class="tab-btn active px-4 py-3 text-sm font-medium border-b-2 border-green-600 text-green-600 whitespace-nowrap">
+                    <i class="fas fa-chart-line mr-2"></i>Dashboard
+                </button>
+                <button onclick="switchTab('clients')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-users mr-2"></i>Clients
+                    <span class="ml-1 px-2 py-0.5 text-xs bg-green-100 text-green-800 rounded-full">87</span>
+                </button>
+                <button onclick="switchTab('workflow')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-tasks mr-2"></i>Workflow
+                    <span class="ml-1 px-2 py-0.5 text-xs bg-yellow-100 text-yellow-800 rounded-full">12</span>
+                </button>
+                <button onclick="switchTab('calendar')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-calendar mr-2"></i>Calendar
+                </button>
+                <button onclick="switchTab('documents')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-folder mr-2"></i>Documents
+                </button>
+                <button onclick="switchTab('messages')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-comments mr-2"></i>Messages
+                    <span class="ml-1 px-2 py-0.5 text-xs bg-red-500 text-white rounded-full">8</span>
+                </button>
+                <button onclick="switchTab('billing')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-dollar-sign mr-2"></i>Time & Billing
+                </button>
+                <button onclick="switchTab('reports')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-chart-bar mr-2"></i>Reports
+                </button>
+                <button onclick="switchTab('tools')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-calculator mr-2"></i>Tools
+                </button>
+                <button onclick="switchTab('settings')" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap">
+                    <i class="fas fa-cog mr-2"></i>Settings
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6 stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Total Clients</h3>
+                        <i class="fas fa-users text-blue-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">87</p>
+                    <p class="text-sm text-green-600 mt-2"><i class="fas fa-arrow-up"></i> 12 new this year</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Active Returns</h3>
+                        <i class="fas fa-file-invoice text-yellow-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">34</p>
+                    <p class="text-sm text-gray-600 mt-2">In progress</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Monthly Revenue</h3>
+                        <i class="fas fa-dollar-sign text-green-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">$42,850</p>
+                    <p class="text-sm text-green-600 mt-2"><i class="fas fa-arrow-up"></i> 18% vs last month</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-medium text-gray-500">Billable Hours</h3>
+                        <i class="fas fa-clock text-purple-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-900">124.5</p>
+                    <p class="text-sm text-gray-600 mt-2">This month</p>
+                </div>
+            </div>
+
+            <!-- Priority Tasks -->
+            <div class="bg-white rounded-lg shadow mb-8">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-exclamation-circle text-red-600 mr-2"></i>
+                        Priority Tasks
+                    </h2>
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex items-center justify-between p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-red-600"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">John Smith - 2024 S-Corp Return</h3>
+                                <p class="text-sm text-gray-600">Due: Jan 15, 2025 (31 days)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-red-600 text-white text-xs rounded-full">URGENT</span>
+                            <button class="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition text-sm">
+                                Work on this
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-r-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-file-signature text-yellow-600"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Review & e-sign request: Maria Garcia 1040</h3>
+                                <p class="text-sm text-gray-600">Waiting 3 days</p>
+                            </div>
+                        </div>
+                        <button class="px-3 py-1 bg-yellow-600 text-white rounded hover:bg-yellow-700 transition text-sm">
+                            Send reminder
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-folder-open text-blue-600"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Awaiting documents: 5 clients</h3>
+                                <p class="text-sm text-gray-600">W-2s, 1099s, receipts needed</p>
+                            </div>
+                        </div>
+                        <button class="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition text-sm">
+                            Send requests
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-bold text-gray-900">Recent Activity</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-green-100 p-2 rounded-full">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Filed return for <strong>Alice Wong</strong></p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-blue-100 p-2 rounded-full">
+                                    <i class="fas fa-message text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Message from <strong>Bob Martinez</strong></p>
+                                    <p class="text-xs text-gray-500">5 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-purple-100 p-2 rounded-full">
+                                    <i class="fas fa-upload text-purple-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900"><strong>Carol Smith</strong> uploaded documents</p>
+                                    <p class="text-xs text-gray-500">Yesterday</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-yellow-100 p-2 rounded-full">
+                                    <i class="fas fa-dollar-sign text-yellow-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Payment received from <strong>David Lee</strong> - $850</p>
+                                    <p class="text-xs text-gray-500">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Deadlines -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-bold text-gray-900">Upcoming Deadlines</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">S-Corp returns (1120-S)</p>
+                                    <p class="text-xs text-gray-500">8 clients</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-red-600">Mar 15</p>
+                                    <p class="text-xs text-gray-500">90 days</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Partnership returns (1065)</p>
+                                    <p class="text-xs text-gray-500">5 clients</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-red-600">Mar 15</p>
+                                    <p class="text-xs text-gray-500">90 days</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Individual returns (1040)</p>
+                                    <p class="text-xs text-gray-500">62 clients</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-yellow-600">Apr 15</p>
+                                    <p class="text-xs text-gray-500">121 days</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">C-Corp returns (1120)</p>
+                                    <p class="text-xs text-gray-500">3 clients</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-yellow-600">Apr 15</p>
+                                    <p class="text-xs text-gray-500">121 days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients Tab -->
+        <div id="clients" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">Client Portfolio</h2>
+                    <div class="flex items-center space-x-3">
+                        <input type="text" placeholder="Search clients..." class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>All Clients</option>
+                            <option>Individual</option>
+                            <option>Business</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                            <i class="fas fa-plus mr-2"></i>New Client
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Client</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Year</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Return Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Messages</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">John Smith</p>
+                                            <p class="text-xs text-gray-500">john@techsolutions.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Business</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">In Progress</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1120-S</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">2 new</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-green-600 hover:text-green-700 mr-3">
+                                        <i class="fas fa-folder-open"></i>
+                                    </button>
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="text-purple-600 hover:text-purple-700">
+                                        <i class="fas fa-play-circle"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=48bb78&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Maria Garcia</p>
+                                            <p class="text-xs text-gray-500">maria.garcia@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Individual</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Client Review</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1040</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">0</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-green-600 hover:text-green-700 mr-3">
+                                        <i class="fas fa-folder-open"></i>
+                                    </button>
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="text-purple-600 hover:text-purple-700">
+                                        <i class="fas fa-play-circle"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Bob+Martinez&background=ed8936&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Bob Martinez</p>
+                                            <p class="text-xs text-gray-500">bob@consulting.co</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Business</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Awaiting Docs</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1065</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">1 new</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-green-600 hover:text-green-700 mr-3">
+                                        <i class="fas fa-folder-open"></i>
+                                    </button>
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="text-purple-600 hover:text-purple-700">
+                                        <i class="fas fa-play-circle"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://ui-avatars.com/api/?name=Alice+Wong&background=9f7aea&color=fff" class="h-8 w-8 rounded-full mr-3" alt="">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Alice Wong</p>
+                                            <p class="text-xs text-gray-500">alice.wong@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Individual</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Filed</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1040</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">0</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-green-600 hover:text-green-700 mr-3">
+                                        <i class="fas fa-folder-open"></i>
+                                    </button>
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="text-purple-600 hover:text-purple-700">
+                                        <i class="fas fa-play-circle"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <p class="text-sm text-gray-600">Showing 4 of 87 clients</p>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Previous</button>
+                        <button class="px-3 py-1 bg-green-600 text-white rounded">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">3</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow Tab -->
+        <div id="workflow" class="tab-content">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-2">5-Stage Workflow Pipeline</h2>
+                <p class="text-sm text-gray-600">Drag and drop clients between stages</p>
+            </div>
+            <div class="grid grid-cols-5 gap-4">
+                <!-- Stage 1: Intake -->
+                <div class="bg-gray-50 rounded-lg p-4 workflow-column">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">Intake</h3>
+                        <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded-full">3</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="client-card bg-white rounded-lg p-3 shadow border-l-4 border-gray-400">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=New+Client&background=9ca3af&color=fff" class="h-6 w-6 rounded-full" alt="">
+                                <p class="text-sm font-medium text-gray-900">David Lee</p>
+                            </div>
+                            <p class="text-xs text-gray-500">1040 - Individual</p>
+                            <p class="text-xs text-gray-400 mt-1">Added 2 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Awaiting Documents -->
+                <div class="bg-yellow-50 rounded-lg p-4 workflow-column">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">Awaiting Docs</h3>
+                        <span class="px-2 py-1 bg-yellow-200 text-yellow-800 text-xs rounded-full">5</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="client-card bg-white rounded-lg p-3 shadow border-l-4 border-yellow-400">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Bob+Martinez&background=ed8936&color=fff" class="h-6 w-6 rounded-full" alt="">
+                                <p class="text-sm font-medium text-gray-900">Bob Martinez</p>
+                            </div>
+                            <p class="text-xs text-gray-500">1065 - Partnership</p>
+                            <p class="text-xs text-red-500 mt-1">Waiting 5 days</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 3: In Progress -->
+                <div class="bg-blue-50 rounded-lg p-4 workflow-column">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">In Progress</h3>
+                        <span class="px-2 py-1 bg-blue-200 text-blue-800 text-xs rounded-full">12</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="client-card bg-white rounded-lg p-3 shadow border-l-4 border-blue-400">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-6 w-6 rounded-full" alt="">
+                                <p class="text-sm font-medium text-gray-900">John Smith</p>
+                            </div>
+                            <p class="text-xs text-gray-500">1120-S - S-Corp</p>
+                            <p class="text-xs text-blue-600 mt-1">Working: 3.5 hours</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 4: Client Review -->
+                <div class="bg-purple-50 rounded-lg p-4 workflow-column">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">Client Review</h3>
+                        <span class="px-2 py-1 bg-purple-200 text-purple-800 text-xs rounded-full">8</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="client-card bg-white rounded-lg p-3 shadow border-l-4 border-purple-400">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=48bb78&color=fff" class="h-6 w-6 rounded-full" alt="">
+                                <p class="text-sm font-medium text-gray-900">Maria Garcia</p>
+                            </div>
+                            <p class="text-xs text-gray-500">1040 - Individual</p>
+                            <p class="text-xs text-purple-600 mt-1">Sent 3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 5: Ready to File -->
+                <div class="bg-green-50 rounded-lg p-4 workflow-column">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">Ready to File</h3>
+                        <span class="px-2 py-1 bg-green-200 text-green-800 text-xs rounded-full">6</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="client-card bg-white rounded-lg p-3 shadow border-l-4 border-green-400">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Carol+Smith&background=9f7aea&color=fff" class="h-6 w-6 rounded-full" alt="">
+                                <p class="text-sm font-medium text-gray-900">Carol Smith</p>
+                            </div>
+                            <p class="text-xs text-gray-500">1040 - Individual</p>
+                            <button class="mt-2 w-full px-2 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">
+                                E-File Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div id="calendar" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">Calendar & Deadlines</h2>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-plus mr-2"></i>New Appointment
+                    </button>
+                </div>
+                <div class="p-6">
+                    <!-- Calendar visualization would go here -->
+                    <div class="text-center py-12">
+                        <i class="fas fa-calendar-alt text-gray-400 text-6xl mb-4"></i>
+                        <p class="text-gray-600 mb-4">Interactive calendar view showing:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Tax Deadlines</h3>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Mar 15: S-Corp & Partnership returns</li>
+                                    <li>• Apr 15: Individual & C-Corp returns</li>
+                                    <li>• Quarterly estimated payments</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Client Meetings</h3>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Scheduled consultations</li>
+                                    <li>• Review appointments</li>
+                                    <li>• Follow-up calls</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Tab -->
+        <div id="documents" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Document Hub</h2>
+                        <p class="text-sm text-gray-600 mt-1">All client documents with OCR and auto-categorization</p>
+                    </div>
+                    <button onclick="openModal('docRequestModal')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-file-invoice mr-2"></i>Request Documents
+                    </button>
+                </div>
+                <div class="p-6">
+                    <!-- Document Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 text-white">
+                            <i class="fas fa-file text-2xl mb-2"></i>
+                            <p class="text-2xl font-bold">1,247</p>
+                            <p class="text-sm opacity-90">Total Documents</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-4 text-white">
+                            <i class="fas fa-check-circle text-2xl mb-2"></i>
+                            <p class="text-2xl font-bold">1,180</p>
+                            <p class="text-sm opacity-90">Processed</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg p-4 text-white">
+                            <i class="fas fa-clock text-2xl mb-2"></i>
+                            <p class="text-2xl font-bold">52</p>
+                            <p class="text-sm opacity-90">Pending Review</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-lg p-4 text-white">
+                            <i class="fas fa-exclamation-triangle text-2xl mb-2"></i>
+                            <p class="text-2xl font-bold">15</p>
+                            <p class="text-sm opacity-90">Missing</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Documents -->
+                    <h3 class="font-semibold text-gray-900 mb-4">Recently Uploaded</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-file-pdf text-red-500 text-2xl"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">W-2 - John Smith</h4>
+                                    <p class="text-sm text-gray-500">Uploaded by client • Dec 15, 2024</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">OCR Complete</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">W-2</span>
+                                <button class="text-green-600 hover:text-green-700"><i class="fas fa-download"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-file-image text-blue-500 text-2xl"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">1099-NEC - Maria Garcia</h4>
+                                    <p class="text-sm text-gray-500">Uploaded by client • Dec 14, 2024</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Data Extracted</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">1099</span>
+                                <button class="text-green-600 hover:text-green-700"><i class="fas fa-download"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-file-excel text-green-500 text-2xl"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Expense Report - Bob Martinez</h4>
+                                    <p class="text-sm text-gray-500">Uploaded by client • Dec 12, 2024</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">Review Needed</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Receipts</span>
+                                <button class="text-green-600 hover:text-green-700"><i class="fas fa-download"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div id="messages" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Client List -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-4 py-3 border-b border-gray-200">
+                        <h3 class="font-semibold text-gray-900">Client Messages</h3>
+                    </div>
+                    <div class="overflow-y-auto" style="max-height: 600px;">
+                        <div class="p-3 border-b border-gray-200 hover:bg-gray-50 cursor-pointer bg-green-50">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-10 w-10 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">John Smith</p>
+                                    <p class="text-xs text-gray-500 truncate">Question about deductions...</p>
+                                </div>
+                                <span class="px-2 py-1 bg-red-500 text-white text-xs rounded-full">2</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=48bb78&color=fff" class="h-10 w-10 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Maria Garcia</p>
+                                    <p class="text-xs text-gray-500 truncate">Thanks for the update!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://ui-avatars.com/api/?name=Bob+Martinez&background=ed8936&color=fff" class="h-10 w-10 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Bob Martinez</p>
+                                    <p class="text-xs text-gray-500 truncate">When can we meet?</p>
+                                </div>
+                                <span class="px-2 py-1 bg-red-500 text-white text-xs rounded-full">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Thread -->
+                <div class="md:col-span-2 bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-10 w-10 rounded-full" alt="">
+                            <div>
+                                <p class="font-semibold text-gray-900">John Smith</p>
+                                <p class="text-xs text-gray-500">Tech Solutions LLC</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 overflow-y-auto" style="height: 400px;">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-8 w-8 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <div class="bg-gray-100 rounded-lg p-3">
+                                        <p class="text-sm text-gray-900">Hi Sarah, I have a question about equipment deductions. We're planning to buy new laptops. Should we do this before year-end?</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Dec 14, 10:30 AM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 flex-row-reverse">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=10b981&color=fff" class="h-8 w-8 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <div class="bg-green-100 rounded-lg p-3">
+                                        <p class="text-sm text-gray-900">Great question! Yes, definitely buy before Dec 31 if you can. You'll be eligible for Section 179 deduction - immediate write-off vs 5-year depreciation. Based on your income, this could save $3-4K in taxes.</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Dec 14, 11:15 AM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=667eea&color=fff" class="h-8 w-8 rounded-full" alt="">
+                                <div class="flex-1">
+                                    <div class="bg-gray-100 rounded-lg p-3">
+                                        <p class="text-sm text-gray-900">Perfect! I'll order them today. We're looking at 5 MacBook Pros - about $15K total. I'll send you the invoices when they arrive.</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Dec 14, 2:45 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-gray-200">
+                        <div class="flex items-center space-x-3">
+                            <button class="text-gray-600 hover:text-gray-700">
+                                <i class="fas fa-paperclip text-lg"></i>
+                            </button>
+                            <input type="text" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time & Billing Tab -->
+        <div id="billing" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Billable Hours (Month)</h3>
+                    <p class="text-3xl font-bold text-gray-900">124.5</p>
+                    <p class="text-sm text-green-600 mt-1">$18,675 value</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Invoiced</h3>
+                    <p class="text-3xl font-bold text-gray-900">$42,850</p>
+                    <p class="text-sm text-gray-600 mt-1">23 invoices</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Collected</h3>
+                    <p class="text-3xl font-bold text-green-600">$38,420</p>
+                    <p class="text-sm text-gray-600 mt-1">90% collection rate</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2">Outstanding</h3>
+                    <p class="text-3xl font-bold text-red-600">$4,430</p>
+                    <p class="text-sm text-gray-600 mt-1">3 unpaid invoices</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">Time Entries</h2>
+                    <button onclick="openModal('timeEntryModal')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-plus mr-2"></i>Add Time
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Client</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Service</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Hours</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rate</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 15, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">John Smith</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Tax preparation</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">3.5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$150/hr</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$525.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Billable</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 14, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Maria Garcia</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Client review</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0.5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$150/hr</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$75.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Invoiced</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">Recent Invoices</h2>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-file-invoice mr-2"></i>Create Invoice
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Invoice #</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Client</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">INV-2024-127</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">John Smith</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Dec 1, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$1,850.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">Sent</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700 mr-3">View</button>
+                                    <button class="text-green-600 hover:text-green-700">Send</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">INV-2024-126</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Maria Garcia</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 28, 2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$650.00</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Paid</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <button class="text-blue-600 hover:text-blue-700">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-xl font-bold text-gray-900">Revenue & Productivity Reports</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-6 text-white">
+                            <p class="text-sm opacity-90 mb-1">YTD Revenue</p>
+                            <p class="text-3xl font-bold">$285,420</p>
+                            <p class="text-xs opacity-75 mt-2">+24% vs last year</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-6 text-white">
+                            <p class="text-sm opacity-90 mb-1">Realization Rate</p>
+                            <p class="text-3xl font-bold">92%</p>
+                            <p class="text-xs opacity-75 mt-2">Billed / Worked hours</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                            <p class="text-sm opacity-90 mb-1">Avg Invoice Value</p>
+                            <p class="text-3xl font-bold">$1,245</p>
+                            <p class="text-xs opacity-75 mt-2">Per client return</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center py-12">
+                        <i class="fas fa-chart-line text-gray-400 text-6xl mb-4"></i>
+                        <p class="text-gray-600 mb-2">Revenue analytics dashboard</p>
+                        <p class="text-sm text-gray-500">Charts showing revenue trends, client acquisition, service breakdown, and profitability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Tab -->
+        <div id="tools" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tax Calculators -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-calculator text-blue-600 mr-2"></i>
+                        Tax Calculators
+                    </h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Estimated Tax Calculator
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Depreciation Calculator
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>AMT Calculator
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Self-Employment Tax
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>QBI Deduction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tax Research -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-book text-green-600 mr-2"></i>
+                        Tax Research
+                    </h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>IRS Publications
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Tax Code Search
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Case Law Database
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>State Tax Guides
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Planning Tools -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-chart-line text-purple-600 mr-2"></i>
+                        Planning Tools
+                    </h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Multi-Year Projections
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Roth Conversion Analyzer
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Social Security Optimizer
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>RMD Calculator
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-50 text-sm">
+                            <i class="fas fa-arrow-right text-gray-400 mr-2"></i>Estate Tax Projections
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-xl font-bold text-gray-900">Professional Settings</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- Firm Info -->
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-4">Firm Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Firm Name</label>
+                                <input type="text" value="Chen Tax Services, CPA" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">PTIN</label>
+                                <input type="text" value="P12345678" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" value="sarah@chentax.com" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                <input type="tel" value="(415) 555-0123" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Rates -->
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-4">Default Billing Rates</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Tax Preparation</span>
+                                <input type="text" value="$150/hour" class="border border-gray-300 rounded px-3 py-1 text-sm">
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Consultation</span>
+                                <input type="text" value="$200/hour" class="border border-gray-300 rounded px-3 py-1 text-sm">
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-700">Tax Planning</span>
+                                <input type="text" value="$175/hour" class="border border-gray-300 rounded px-3 py-1 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="flex justify-end">
+                        <button class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Document Request Modal -->
+    <div id="docRequestModal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4">
+            <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-900">Request Documents from Client</h3>
+                <button onclick="closeModal('docRequestModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Client</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                        <option>John Smith</option>
+                        <option>Maria Garcia</option>
+                        <option>Bob Martinez</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Documents Needed</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" class="mr-3">
+                            <span class="text-sm">W-2 Forms</span>
+                        </label>
+                        <label class="flex items-center p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" class="mr-3">
+                            <span class="text-sm">1099 Forms</span>
+                        </label>
+                        <label class="flex items-center p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" class="mr-3">
+                            <span class="text-sm">Bank Statements</span>
+                        </label>
+                        <label class="flex items-center p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" class="mr-3">
+                            <span class="text-sm">Receipts & Expenses</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Message to Client</label>
+                    <textarea rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="Please upload the following documents by..."></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Due Date</label>
+                    <input type="date" class="border border-gray-300 rounded-lg px-4 py-2">
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button onclick="closeModal('docRequestModal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Request
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Entry Modal -->
+    <div id="timeEntryModal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4">
+            <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-900">Add Time Entry</h3>
+                <button onclick="closeModal('timeEntryModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Client</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            <option>John Smith</option>
+                            <option>Maria Garcia</option>
+                            <option>Bob Martinez</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                            <option>Tax Preparation</option>
+                            <option>Consultation</option>
+                            <option>Tax Planning</option>
+                            <option>Client Review</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hours</label>
+                            <input type="number" step="0.25" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Rate</label>
+                            <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2" value="$150/hr">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+                        <textarea rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="Description of work performed..."></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 mt-6">
+                    <button onclick="closeModal('timeEntryModal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        Save Entry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-green-600', 'text-green-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active', 'border-green-600', 'text-green-600');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
