@@ -5,31 +5,12 @@
     {
       "src": "backend/src/server.js",
       "use": "@vercel/node"
-    },
-    {
-      "src": "tax-app-frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
     }
   ],
   "routes": [
     {
-      "src": "/health",
-      "dest": "backend/src/server.js"
-    },
-    {
-      "src": "/api/(.*)",
-      "dest": "backend/src/server.js"
-    },
-    {
-      "src": "/assets/(.*)",
-      "dest": "tax-app-frontend/dist/assets/$1"
-    },
-    {
       "src": "/(.*)",
-      "dest": "tax-app-frontend/dist/index.html"
+      "dest": "backend/src/server.js"
     }
   ],
   "env": {

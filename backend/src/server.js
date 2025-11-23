@@ -91,7 +91,7 @@ app.use('/api/v1/integrations', integrationRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 
 // Serve static files from React app
-const frontendPath = path.join(__dirname, '../../tax-app-frontend/dist');
+const frontendPath = path.join(__dirname, '../public');
 app.use(express.static(frontendPath));
 
 // Serve React app for all non-API routes (SPA fallback)
